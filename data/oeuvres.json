@@ -1,11 +1,12 @@
 {
   "_info": "Fichier unique des œuvres du musée. Le site, le copilote, le MCP et l'escape game lisent tous ce fichier. Pour ajouter une œuvre : copier un bloc, changer l'id (unique), remplir les champs. fiction=true pour les inventions imaginées (2026-2046).",
   "salles": [
-    { "id": "numerique", "nom": "Salle du Numérique", "icone": "💻", "description": "Les machines qui ont changé notre façon de vivre, de parler et de penser." },
-    { "id": "sante", "nom": "Salle de la Santé", "icone": "🧬", "description": "Les découvertes qui soignent, réparent et prolongent la vie." },
-    { "id": "espace", "nom": "Salle de l'Espace", "icone": "🔭", "description": "Les aventures humaines au-delà de la Terre." },
-    { "id": "planete", "nom": "Salle de la Planète", "icone": "🌍", "description": "Ce que l'humanité a réussi pour protéger son seul foyer." },
-    { "id": "futur", "nom": "Aile 2046", "icone": "🚀", "description": "Les réussites que nous avons vues lors de notre voyage en 2046." }
+    {"id":"numerique","nom":"Les révolutions numériques","icone":"💻","description":"Smartphones, intelligence artificielle, réalité virtuelle, robots : les machines qui ont changé nos vies."},
+    {"id":"sante","nom":"Santé et médecine du futur","icone":"🧬","description":"Les découvertes qui soignent, réparent et prolongent la vie."},
+    {"id":"planete","nom":"Écologie et planète","icone":"🌍","description":"Énergies, villes, agriculture : ce que l'humanité a réussi pour protéger son seul foyer."},
+    {"id":"exploration","nom":"Transport et exploration","icone":"🚀","description":"Des véhicules autonomes aux confins de l'Univers : aller plus loin, autrement."},
+    {"id":"insolite","nom":"Les inventions insolites","icone":"🎩","description":"Prototypes improbables, hasards heureux et objets surprenants qui ont changé le quotidien."},
+    {"id":"labo-2046","nom":"Le laboratoire de 2046","icone":"🧪","description":"Notre salle spéciale : les réussites que nous avons vues lors de notre voyage en 2046."}
   ],
   "oeuvres": [
     {
@@ -18,7 +19,11 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["téléphone", "écran tactile", "mobile"]
+      "tags": [
+        "téléphone",
+        "écran tactile",
+        "mobile"
+      ]
     },
     {
       "id": "2009-bitcoin",
@@ -30,7 +35,27 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["blockchain", "monnaie", "cryptographie"]
+      "tags": [
+        "blockchain",
+        "monnaie",
+        "cryptographie"
+      ]
+    },
+    {
+      "id": "2010-graphene",
+      "titre": "Le graphène, isolé avec du ruban adhésif",
+      "annee": 2010,
+      "salle": "insolite",
+      "resume": "Un prix Nobel obtenu avec un rouleau de scotch.",
+      "description": "En 2010, Andre Geim et Konstantin Novoselov reçoivent le prix Nobel de physique pour leurs travaux sur le graphène, une couche de carbone épaisse d'un seul atome. Ils l'avaient isolée en décollant du graphite avec du simple ruban adhésif.",
+      "fiction": false,
+      "image": null,
+      "credit_image": null,
+      "tags": [
+        "hasard heureux",
+        "matériau",
+        "Nobel"
+      ]
     },
     {
       "id": "2012-crispr",
@@ -42,19 +67,27 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["ADN", "génétique", "Nobel"]
+      "tags": [
+        "ADN",
+        "génétique",
+        "Nobel"
+      ]
     },
     {
       "id": "2014-philae",
       "titre": "Philae se pose sur une comète",
       "annee": 2014,
-      "salle": "espace",
+      "salle": "exploration",
       "resume": "Première fois qu'un engin se pose sur une comète.",
       "description": "Le 12 novembre 2014, le robot Philae de la mission européenne Rosetta se pose sur la comète 67P/Tchourioumov-Guérassimenko, à plus de 500 millions de kilomètres de la Terre.",
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["comète", "ESA", "Rosetta"]
+      "tags": [
+        "comète",
+        "ESA",
+        "Rosetta"
+      ]
     },
     {
       "id": "2015-accord-paris",
@@ -66,7 +99,11 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["climat", "COP21", "diplomatie"]
+      "tags": [
+        "climat",
+        "COP21",
+        "diplomatie"
+      ]
     },
     {
       "id": "2016-alphago",
@@ -78,19 +115,43 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["intelligence artificielle", "jeu", "apprentissage"]
+      "tags": [
+        "intelligence artificielle",
+        "jeu",
+        "apprentissage"
+      ]
+    },
+    {
+      "id": "2016-bacterie-plastique",
+      "titre": "La bactérie qui mange le plastique",
+      "annee": 2016,
+      "salle": "insolite",
+      "resume": "Découverte par hasard près d'une usine de recyclage.",
+      "description": "En 2016, une équipe japonaise décrit Ideonella sakaiensis, une bactérie trouvée près d'un site de recyclage de bouteilles. Elle est capable de digérer le PET, le plastique des bouteilles.",
+      "fiction": false,
+      "image": null,
+      "credit_image": null,
+      "tags": [
+        "hasard heureux",
+        "plastique",
+        "recyclage"
+      ]
     },
     {
       "id": "2019-trou-noir",
       "titre": "La première image d'un trou noir",
       "annee": 2019,
-      "salle": "espace",
+      "salle": "exploration",
       "resume": "On voit enfin l'ombre d'un trou noir.",
       "description": "Le 10 avril 2019, la collaboration Event Horizon Telescope publie la première image du trou noir de la galaxie M87, obtenue en reliant des radiotélescopes du monde entier.",
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["trou noir", "astronomie", "collaboration"]
+      "tags": [
+        "trou noir",
+        "astronomie",
+        "collaboration"
+      ]
     },
     {
       "id": "2020-arn-messager",
@@ -102,19 +163,27 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["vaccin", "ARN", "pandémie"]
+      "tags": [
+        "vaccin",
+        "ARN",
+        "pandémie"
+      ]
     },
     {
       "id": "2021-james-webb",
       "titre": "Le télescope spatial James Webb",
       "annee": 2021,
-      "salle": "espace",
+      "salle": "exploration",
       "resume": "Un œil géant pour voir les premières galaxies.",
       "description": "Lancé le 25 décembre 2021 par une fusée Ariane 5 depuis Kourou, le télescope James Webb observe l'Univers en infrarouge et révèle des galaxies parmi les plus anciennes jamais vues.",
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["télescope", "infrarouge", "Ariane"]
+      "tags": [
+        "télescope",
+        "infrarouge",
+        "Ariane"
+      ]
     },
     {
       "id": "2022-chatgpt",
@@ -126,31 +195,43 @@
       "fiction": false,
       "image": null,
       "credit_image": null,
-      "tags": ["intelligence artificielle", "langage", "chatbot"]
+      "tags": [
+        "intelligence artificielle",
+        "langage",
+        "chatbot"
+      ]
     },
     {
       "id": "2034-potager-lunaire",
       "titre": "Le premier potager lunaire",
       "annee": 2034,
-      "salle": "futur",
+      "salle": "labo-2046",
       "resume": "(Fiction) Des tomates poussent sur la Lune.",
       "description": "Œuvre rapportée de notre voyage : en 2034, une base lunaire récolte ses premières tomates dans une serre enterrée, éclairée par des miroirs solaires.",
       "fiction": true,
       "image": null,
       "credit_image": null,
-      "tags": ["Lune", "agriculture", "fiction"]
+      "tags": [
+        "Lune",
+        "agriculture",
+        "fiction"
+      ]
     },
     {
       "id": "2046-traducteur-universel",
       "titre": "Le traducteur universel de poche",
       "annee": 2046,
-      "salle": "futur",
+      "salle": "labo-2046",
       "resume": "(Fiction) Plus aucune barrière de langue.",
       "description": "Œuvre rapportée de notre voyage : en 2046, une oreillette traduit instantanément toutes les langues, y compris les langues des signes, sans aucune connexion Internet.",
       "fiction": true,
       "image": null,
       "credit_image": null,
-      "tags": ["langues", "inclusion", "fiction"]
+      "tags": [
+        "langues",
+        "inclusion",
+        "fiction"
+      ]
     }
   ]
 }

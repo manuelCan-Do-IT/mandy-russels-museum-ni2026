@@ -3,84 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Musée des réussites de l'humanité · 2006 → 2046</title>
-  <meta name="description" content="De retour de 2046, nous avons ouvert le musée des réussites de l'humanité : salles thématiques, collections insolites, visites guidées et une salle secrète.">
+  <title>Musée des réussites de l'Humanité · 2006 — 2046</title>
+  <meta name="description" content="De retour de 2046, nous exposons quarante ans de réussites de l'Humanité : salles thématiques, frise du temps, guide interactif et une salle secrète.">
   <link rel="stylesheet" href="assets/css/museum.css">
 </head>
-<body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="nav">
-    <a class="logo" href="index.html"><span aria-hidden="true">⏳</span> Musée 2006 → 2046</a>
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li><a href="#salles">Salles</a></li>
-        <li><a href="#frise">Frise</a></li>
-        <li><a href="#attractions">Attractions</a></li>
-        <li><a href="escape/index.html" class="nav-secret">Salle secrète</a></li>
-      </ul>
-    </nav>
-  </header>
+<body data-page="accueil">
 
   <main id="contenu">
-    <section class="hero">
-      <p class="kicker">Nuit de l'Info 2026 · Retour de voyage</p>
-      <h1>Le musée des réussites<br>de l'humanité</h1>
-      <p class="years"><span>2006</span><span class="arrow" aria-hidden="true"></span><span>2046</span></p>
-      <p class="lead">Nous revenons de 2046. Là-bas, nous avons vu ce que l'humanité a réussi pendant quarante ans.
-        Nous avons tout rapporté ici, dans un musée ouvert à toutes et tous.</p>
-      <div class="cta">
-        <a class="btn" href="#salles">Commencer la visite</a>
-        <a class="btn ghost" href="escape/index.html">Entrer dans la salle secrète</a>
+    <section class="hero wrap">
+      <p class="eyebrow">Catalogue d'exposition · rapporté de 2046</p>
+      <h1>Musée des réussites de l'Humanité</h1>
+      <p class="promesse">Nous revenons de 2046. Nous exposons ici quarante ans de réussites :
+        celles que l'histoire a documentées, et celles que nous avons vues là-bas.</p>
+      <div class="actions">
+        <a class="btn" href="#salles">Visiter les salles</a>
+        <button class="btn ghost" type="button" data-ouvrir-guide>Demander au guide</button>
       </div>
     </section>
 
-    <section id="salles" class="block" aria-labelledby="t-salles">
+    <section class="wrap" aria-labelledby="t-voyage">
+      <h2 id="t-voyage" class="sr-only">Quarante ans en un regard</h2>
+      <p class="sr-only">De 2006 à 2026 : des archives documentées. De 2026 à 2046 : des futurs imaginés.</p>
+      <div class="frise-courte" aria-hidden="true">
+        <div class="volet volet-passe">
+          <span class="millesime">2006</span>
+          <span class="trait"></span>
+          <span class="millesime">2026</span>
+          <span class="legende">Archives documentées</span>
+        </div>
+        <div class="volet volet-futur">
+          <span class="trait pointille"></span>
+          <span class="millesime">2046</span>
+          <span class="legende">Futurs imaginés</span>
+        </div>
+      </div>
+
+      <div class="vitrine-bloc" id="vitrine-bloc">
+        <figure class="vitrine" data-etat="absente">
+          <div class="empreinte" aria-hidden="true"></div>
+          <figcaption>2007 · Les révolutions numériques · Œuvre manquante</figcaption>
+        </figure>
+        <div class="vitrine-texte">
+          <p class="eyebrow">Vitrine 2007</p>
+          <h2>Une œuvre manque à l'appel</h2>
+          <p>Le socle porte encore la découpe d'un objet que tout le monde reconnaît. Quelqu'un l'a effacé de nos collections.</p>
+          <div class="actions"><a class="btn" href="escape/index.html">Ouvrir le dossier Chronos</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="salles" class="wrap bloc" aria-labelledby="t-salles">
       <h2 id="t-salles">Les salles</h2>
-      <div class="grid" id="salles-grid"><p class="muted">Chargement des salles…</p></div>
+      <ol class="index-salles" id="index-salles"><li class="petit">Chargement du catalogue…</li></ol>
     </section>
 
-    <section id="frise" class="block" aria-labelledby="t-frise">
-      <h2 id="t-frise">La frise du temps</h2>
-      <p class="muted">Avant 2026 : des faits réels. Après 2026 : ce que nous avons vu en 2046.</p>
-      <ol class="timeline" id="timeline"></ol>
+    <section id="frise" class="wrap bloc" aria-labelledby="t-frise">
+      <h2 id="t-frise">La frise, œuvre par œuvre</h2>
+      <p class="intro">Trait plein : des faits réels. Pointillés : ce que nous avons vu en 2046.</p>
+      <ol class="chrono" id="chrono"></ol>
     </section>
 
-    <section id="attractions" class="block" aria-labelledby="t-attr">
-      <h2 id="t-attr">Les attractions du musée</h2>
-      <div class="grid">
-        <a class="card attraction live" href="escape/index.html">
-          <span class="ico" aria-hidden="true">🕵️</span>
+    <section id="attractions" class="wrap bloc" aria-labelledby="t-attr">
+      <h2 id="t-attr">Attractions et visites guidées</h2>
+      <ul class="attractions">
+        <li>
           <h3>La salle secrète</h3>
-          <p>Un pirate de 2046 vole nos œuvres. Résolvez 3 énigmes de cybersécurité pour l'arrêter.</p>
-          <span class="tag">Ouvert · Cyber Escape Challenge</span>
-        </a>
-        <div class="card attraction">
-          <span class="ico" aria-hidden="true">🧭</span>
-          <h3>Le Conservateur</h3>
-          <p>Votre guide IA : il compose une visite sur mesure à partir des œuvres du musée.</p>
-          <span class="tag soon">Bientôt</span>
-        </div>
-        <div class="card attraction">
-          <span class="ico" aria-hidden="true">🛂</span>
+          <p>Une œuvre a été volée. Trois énigmes de cybersécurité pour la retrouver et la remettre en vitrine.</p>
+          <a href="escape/index.html">Ouvrir le dossier Chronos</a>
+        </li>
+        <li>
+          <h3>Le guide interactif</h3>
+          <p>Dites-lui ce que vous aimez : il vous compose un parcours à partir des œuvres exposées.</p>
+          <button type="button" class="lien-bouton" data-ouvrir-guide>Demander au guide</button>
+        </li>
+        <li>
           <h3>Le Vigile de 2046</h3>
-          <p>En 2046, des IA se font passer pour des visiteurs. Prouvez-lui que vous êtes humain.</p>
-          <span class="tag soon">Bientôt</span>
-        </div>
-        <div class="card attraction">
-          <span class="ico" aria-hidden="true">🤖</span>
+          <p>En 2046, des IA se font passer pour des visiteurs. Il faudra lui prouver que vous êtes humain.</p>
+          <span class="mention">Ouverture prochaine</span>
+        </li>
+        <li>
           <h3>La porte des IA</h3>
-          <p>Les assistants IA peuvent visiter le musée et proposer des inventions pour l'aile 2046.</p>
-          <span class="tag soon">Bientôt</span>
-        </div>
-      </div>
+          <p>Les assistants IA pourront visiter le musée et proposer des inventions pour le laboratoire de 2046.</p>
+          <span class="mention">Ouverture prochaine</span>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>Équipe <strong>Mandy Russell Lovers</strong> · Nuit de l'Info 2026 · CESI La Rochelle</p>
-    <p class="muted">Code sous licence MIT · Textes sous licence CC BY-SA 4.0 · Ressources libres de droit.</p>
-  </footer>
+  <dialog id="guide" class="fenetre" aria-labelledby="guide-titre">
+    <div class="fenetre-tete">
+      <h2 id="guide-titre">Guide interactif</h2>
+      <button type="button" class="btn ghost small" id="guide-fermer">Fermer</button>
+    </div>
+    <p class="fenetre-note">Je cherche dans le catalogue du musée, directement dans votre navigateur. Je ne connais que les œuvres exposées et rien n'est envoyé ailleurs.</p>
+    <div class="journal" id="guide-log" role="log" aria-label="Échanges avec le guide"></div>
+    <form class="saisie" id="guide-form" autocomplete="off">
+      <label for="guide-q">Votre envie de visite</label>
+      <input class="champ" id="guide-q" type="text" placeholder="Ex. : espace, santé, 2016…">
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
+  </dialog>
 
   <script src="assets/js/museum.js"></script>
 </body>

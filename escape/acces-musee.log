@@ -1,6 +1,6 @@
 198.51.100.23 - - [04/Dec/2046:22:58:12 +0100] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/171.0"
-198.51.100.23 - - [04/Dec/2046:22:58:40 +0100] "GET /salles/espace HTTP/1.1" 200 8430 "/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/171.0"
-198.51.100.23 - - [04/Dec/2046:23:01:03 +0100] "GET /oeuvres/2021-james-webb HTTP/1.1" 200 6110 "/salles/espace" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/171.0"
+198.51.100.23 - - [04/Dec/2046:22:58:40 +0100] "GET /salles/exploration HTTP/1.1" 200 8430 "/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/171.0"
+198.51.100.23 - - [04/Dec/2046:23:01:03 +0100] "GET /oeuvres/2021-james-webb HTTP/1.1" 200 6110 "/salles/exploration" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/171.0"
 192.0.2.77 - - [04/Dec/2046:23:12:05 +0100] "GET /salles/sante HTTP/1.1" 200 7710 "-" "Mozilla/5.0 (iPhone; CPU iPhone OS 39_1 like Mac OS X)"
 192.0.2.77 - - [04/Dec/2046:23:13:51 +0100] "POST /login HTTP/1.1" 401 210 "/admin" "Mozilla/5.0 (iPhone; CPU iPhone OS 39_1 like Mac OS X)"
 192.0.2.77 - - [04/Dec/2046:23:14:20 +0100] "POST /login HTTP/1.1" 200 512 "/admin" "Mozilla/5.0 (iPhone; CPU iPhone OS 39_1 like Mac OS X)"

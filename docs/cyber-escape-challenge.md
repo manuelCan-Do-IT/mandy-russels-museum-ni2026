@@ -1,8 +1,8 @@
-# Cyber Escape Challenge — « Opération Chronos »
+# Cyber Escape Challenge — « Dossier Chronos »
 
 **Équipe :** Mandy Russell Lovers · Nuit de l'Info 2026
 **Défi :** Cyber Escape Challenge (AMAN Technologies / SupNum)
-**Accès au jeu :** page d'accueil du musée → « Entrer dans la salle secrète » (chemin : `/escape/`)
+**Accès au jeu :** page d'accueil du musée → vitrine 2007 → « Ouvrir le dossier Chronos », ou menu « Salle secrète » (chemin : `/escape/`)
 
 ---
 
@@ -19,10 +19,11 @@ Le joueur doit rouvrir les archives, déchiffrer le message du pirate et identif
 
 ### Lien avec l'application principale
 
-- Le jeu est une **section du site du musée** (dossier `/escape/`), accessible depuis l'accueil et le menu.
+- Le jeu est une **section du site du musée** (dossier `/escape/`), accessible depuis l'accueil et le menu. Il partage la charte, le menu et le pied de page du musée.
+- **Le jeu modifie le musée.** Sur l'accueil, une vitrine datée 2007 est vide : on y voit la découpe de l'objet volé. Dans la salle « Les révolutions numériques », l'œuvre est marquée « Œuvre manquante ». Quand le joueur résout les trois épreuves, l'œuvre revient : la vitrine de l'accueil est pleine, et la fiche de l'œuvre redevient consultable normalement.
 - L'œuvre volée est une vraie œuvre de la collection (`data/oeuvres.json`, id `2007-smartphone`).
 - L'énigme 1 utilise le vrai fichier `robots.txt` du site du musée.
-- Le journal de l'énigme 3 décrit les pages réelles du musée (`/salles/espace`, `/oeuvres/…`).
+- Le journal de l'énigme 3 décrit les pages réelles du musée (`/salles/exploration`, `/oeuvres/…`).
 
 ## 2. Fonctionnement
 
@@ -34,7 +35,8 @@ Le joueur doit rouvrir les archives, déchiffrer le message du pirate et identif
 | Progression | Sauvegardée dans le navigateur (`localStorage`) : on peut fermer la page et reprendre. |
 | Score | Temps total + nombre d'indices. Un drapeau de mission (`NDI{...}`) est affiché à la fin. |
 | Accessibilité | Navigation au clavier, lien d'évitement, messages lus par les lecteurs d'écran (`aria-live`), animations coupées si l'utilisateur le demande (`prefers-reduced-motion`). |
-| Graphismes | Animations 2D/3D en CSS : porte blindée en perspective, roue qui tourne, voyant clignotant, titre « glitch », plaque en laiton, terminal. |
+| Graphismes | Éléments 2D/3D en CSS, déclenchés par les réussites du joueur : la porte blindée pivote en 3D quand le code est bon, le message de la plaque se déchiffre sous les yeux du joueur, les lignes du pirate s'allument dans le journal, et le téléphone redescend dans sa vitrine à la victoire. |
+| Sur téléphone | Un bouton « Consulter le code source de cette page » remplace le clic droit, qui n'existe pas sur mobile. |
 
 ## 3. Solutions détaillées
 
