@@ -20,6 +20,7 @@ assets/js/museum.js      ⭐ Le script commun : menu, pied de page, partage, sal
 assets/fonts/            Police Barlow Condensed (licence libre OFL), hébergée chez nous
 data/oeuvres.json        ⭐ LA source unique des salles et des œuvres
 escape/                  Défi « Cyber Escape Challenge » : la salle secrète
+contributions/           ⭐ Un dossier par défi : chaque groupe y dépose son travail (voir contributions/README.md)
 docs/                    Documentation des défis (rendus pour les jurys)
 robots.txt               Fait partie de l'épreuve 1 de l'escape game : ne pas le modifier !
 ```
