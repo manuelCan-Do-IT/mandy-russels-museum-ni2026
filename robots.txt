@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /archives-chronos/
+
+# ------------------------------------------------------------
+# Note technicien (à supprimer avant l'ouverture du musée !)
+# Code de secours de la porte des archives : MNEMOSYNE
+# (la déesse grecque de la mémoire, facile à retenir...)
+# ------------------------------------------------------------

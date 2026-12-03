@@ -1,0 +1,20 @@
+# Secrets : ne JAMAIS publier
+.env
+.env.*
+*.key
+*.pem
+cle_*
+secrets/
+
+# Dépendances et fichiers générés
+node_modules/
+vendor/
+dist/
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
+.vscode/*
+!.vscode/extensions.json

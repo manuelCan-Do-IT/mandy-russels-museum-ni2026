@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musée des réussites de l'humanité · 2006 → 2046</title>
+  <meta name="description" content="De retour de 2046, nous avons ouvert le musée des réussites de l'humanité : salles thématiques, collections insolites, visites guidées et une salle secrète.">
+  <link rel="stylesheet" href="assets/css/museum.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="nav">
+    <a class="logo" href="index.html"><span aria-hidden="true">⏳</span> Musée 2006 → 2046</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#salles">Salles</a></li>
+        <li><a href="#frise">Frise</a></li>
+        <li><a href="#attractions">Attractions</a></li>
+        <li><a href="escape/index.html" class="nav-secret">Salle secrète</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <p class="kicker">Nuit de l'Info 2026 · Retour de voyage</p>
+      <h1>Le musée des réussites<br>de l'humanité</h1>
+      <p class="years"><span>2006</span><span class="arrow" aria-hidden="true"></span><span>2046</span></p>
+      <p class="lead">Nous revenons de 2046. Là-bas, nous avons vu ce que l'humanité a réussi pendant quarante ans.
+        Nous avons tout rapporté ici, dans un musée ouvert à toutes et tous.</p>
+      <div class="cta">
+        <a class="btn" href="#salles">Commencer la visite</a>
+        <a class="btn ghost" href="escape/index.html">Entrer dans la salle secrète</a>
+      </div>
+    </section>
+
+    <section id="salles" class="block" aria-labelledby="t-salles">
+      <h2 id="t-salles">Les salles</h2>
+      <div class="grid" id="salles-grid"><p class="muted">Chargement des salles…</p></div>
+    </section>
+
+    <section id="frise" class="block" aria-labelledby="t-frise">
+      <h2 id="t-frise">La frise du temps</h2>
+      <p class="muted">Avant 2026 : des faits réels. Après 2026 : ce que nous avons vu en 2046.</p>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="attractions" class="block" aria-labelledby="t-attr">
+      <h2 id="t-attr">Les attractions du musée</h2>
+      <div class="grid">
+        <a class="card attraction live" href="escape/index.html">
+          <span class="ico" aria-hidden="true">🕵️</span>
+          <h3>La salle secrète</h3>
+          <p>Un pirate de 2046 vole nos œuvres. Résolvez 3 énigmes de cybersécurité pour l'arrêter.</p>
+          <span class="tag">Ouvert · Cyber Escape Challenge</span>
+        </a>
+        <div class="card attraction">
+          <span class="ico" aria-hidden="true">🧭</span>
+          <h3>Le Conservateur</h3>
+          <p>Votre guide IA : il compose une visite sur mesure à partir des œuvres du musée.</p>
+          <span class="tag soon">Bientôt</span>
+        </div>
+        <div class="card attraction">
+          <span class="ico" aria-hidden="true">🛂</span>
+          <h3>Le Vigile de 2046</h3>
+          <p>En 2046, des IA se font passer pour des visiteurs. Prouvez-lui que vous êtes humain.</p>
+          <span class="tag soon">Bientôt</span>
+        </div>
+        <div class="card attraction">
+          <span class="ico" aria-hidden="true">🤖</span>
+          <h3>La porte des IA</h3>
+          <p>Les assistants IA peuvent visiter le musée et proposer des inventions pour l'aile 2046.</p>
+          <span class="tag soon">Bientôt</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Équipe <strong>Mandy Russell Lovers</strong> · Nuit de l'Info 2026 · CESI La Rochelle</p>
+    <p class="muted">Code sous licence MIT · Textes sous licence CC BY-SA 4.0 · Ressources libres de droit.</p>
+  </footer>
+
+  <script src="assets/js/museum.js"></script>
+</body>
+</html>

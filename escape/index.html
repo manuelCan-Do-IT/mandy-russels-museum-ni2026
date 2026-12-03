@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salle secrète — Opération Chronos · Cyber Escape Challenge</title>
+  <meta name="description" content="Cyber Escape Challenge du Musée des réussites de l'humanité 2006-2046 : trois énigmes de cybersécurité pour sauver une œuvre volée.">
+  <link rel="stylesheet" href="escape.css">
+</head>
+<body>
+  <a class="skip-link" href="#jeu">Aller directement au jeu</a>
+
+  <header class="top">
+    <a class="back" href="../index.html">← Retour au musée</a>
+    <p class="badge">Cyber Escape Challenge</p>
+  </header>
+
+  <main id="jeu">
+    <!-- ======================================================================
+         NOTE TECHNICIEN (à supprimer avant l'ouverture du musée en 2046 !)
+         Le code de secours de la porte des archives n'est plus écrit ici.
+         Je l'ai rangé dans le fichier que les robots des moteurs de recherche
+         lisent en premier, à la racine du site. Personne ne va regarder là...
+         ====================================================================== -->
+
+    <section class="intro" aria-labelledby="titre-mission">
+      <p class="kicker">Salle secrète · Accès restreint</p>
+      <h1 id="titre-mission" class="glitch" data-text="Opération Chronos">Opération Chronos</h1>
+      <div class="transmission" role="note">
+        <p class="from">⚠ Transmission interceptée — origine : 2046</p>
+        <p>« Ici <strong>ROLLBACK</strong>. Votre petit musée glorifie les réussites de l'humanité ?
+          J'ai commencé à les effacer. Une œuvre a déjà disparu de vos collections.
+          Dans quelques heures, il ne restera plus rien à se souvenir. »</p>
+      </div>
+      <p class="mission">Votre mission : <strong>rouvrir les archives</strong>, <strong>déchiffrer</strong> le message du pirate
+        et <strong>identifier son adresse</strong> pour restaurer l'œuvre volée.</p>
+
+      <div class="hud" aria-label="Progression de la mission">
+        <ol class="locks" id="locks">
+          <li data-step="0"><span class="lock-ico" aria-hidden="true">🔒</span><span>Porte</span></li>
+          <li data-step="1"><span class="lock-ico" aria-hidden="true">🔒</span><span>Plaque</span></li>
+          <li data-step="2"><span class="lock-ico" aria-hidden="true">🔒</span><span>Journal</span></li>
+        </ol>
+        <p class="timer">Temps : <span id="timer">00:00</span> · Indices : <span id="hints-count">0</span></p>
+      </div>
+    </section>
+
+    <!-- Les énigmes sont générées par escape.js -->
+    <section id="stage" aria-live="polite"></section>
+
+    <section id="victory" class="victory" hidden aria-labelledby="titre-victoire" tabindex="-1">
+      <div class="restored" aria-hidden="true">📱</div>
+      <h2 id="titre-victoire">Œuvre restaurée !</h2>
+      <p>Grâce à vous, <strong>« Le smartphone tactile grand public — 2007 »</strong> a retrouvé sa place dans la Salle du Numérique.
+        L'adresse de ROLLBACK a été transmise à la cyber-police de 2046.</p>
+      <p class="flag">Drapeau de mission : <code id="flag"></code></p>
+      <p id="score" class="score"></p>
+      <div class="actions">
+        <a class="btn" href="../index.html">Retourner au musée</a>
+        <button class="btn ghost" type="button" id="restart">Rejouer la mission</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Mini-jeu du <a href="../index.html">Musée des réussites de l'humanité 2006 → 2046</a> · Équipe Mandy Russell Lovers · Nuit de l'Info 2026 · Code sous licence MIT.</p>
+    <p class="small">Les adresses IP du journal sont des adresses réservées à la documentation (RFC 5737) : elles n'appartiennent à personne.</p>
+  </footer>
+
+  <script src="sha256.js"></script>
+  <script src="escape.js"></script>
+</body>
+</html>

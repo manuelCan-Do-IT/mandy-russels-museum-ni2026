@@ -1,0 +1,77 @@
+/* Musée 2006 → 2046 — style de démo (sera retravaillé par l'équipe design) */
+:root {
+  --bg: #0a0b14;
+  --panel: #12142a;
+  --line: #262a4a;
+  --text: #eef0fa;
+  --muted: #9aa0c3;
+  --accent: #f5c96a;
+  --accent-2: #7c5cff;
+  --ok: #39e6b4;
+  --radius: 16px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text); line-height: 1.6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(1000px 600px at 90% -10%, rgba(124,92,255,.25), transparent 60%),
+    radial-gradient(800px 500px at -10% 30%, rgba(245,201,106,.12), transparent 60%),
+    var(--bg);
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ok); outline-offset: 3px; }
+.skip-link { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: .5rem 1rem; border-radius: 8px; z-index: 10; }
+.skip-link:focus { left: 8px; }
+.muted { color: var(--muted); }
+
+.nav, main, .foot { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+.nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem; padding-top: 1rem; }
+.logo { font-weight: 800; text-decoration: none; color: var(--text); font-size: 1.1rem; }
+.nav ul { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.nav-secret { color: var(--ok) !important; }
+
+.hero { padding: 5rem 0 3rem; text-align: center; }
+.kicker { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--accent-2); margin: 0; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.05; margin: .6rem 0; letter-spacing: -.03em;
+  background: linear-gradient(120deg, #fff, var(--accent) 60%, #ff9d6a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.years { display: flex; align-items: center; justify-content: center; gap: 1rem; font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; margin: .5rem 0 1rem; }
+.years .arrow { width: 120px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); position: relative; animation: grow 2.5s ease-in-out infinite alternate; }
+.years .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left-color: var(--accent-2); }
+@keyframes grow { from { width: 60px; } to { width: 160px; } }
+.lead { max-width: 640px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.1rem; }
+.cta { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+
+.btn { display: inline-block; padding: .8rem 1.4rem; border-radius: 12px; font-weight: 700; text-decoration: none; background: var(--accent); color: #1b1300; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+.block { padding: 3rem 0 1rem; }
+.block h2 { font-size: 2rem; margin: 0 0 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; text-decoration: none; color: var(--text); transition: transform .2s, border-color .2s; display: block; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent-2); }
+.card h3 { margin: .4rem 0; }
+.card p { color: var(--muted); margin: 0 0 .8rem; }
+.ico { font-size: 2rem; }
+.tag { display: inline-block; font-size: .75rem; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--ok); color: var(--ok); }
+.tag.soon { border-color: var(--line); color: var(--muted); }
+.attraction.live { border-color: var(--ok); box-shadow: 0 0 30px rgba(57,230,180,.12); }
+
+.timeline { list-style: none; margin: 1.5rem 0 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--line); }
+.timeline li { position: relative; display: grid; grid-template-columns: 80px 1fr; gap: 1rem; padding: 0 0 1.5rem; }
+.timeline li::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.timeline li.fiction::before { background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
+.timeline .year { font-weight: 800; font-size: 1.3rem; color: var(--accent); }
+.timeline li.fiction .year { color: var(--accent-2); }
+.timeline h3 { margin: 0; font-size: 1.1rem; }
+.timeline p { margin: .2rem 0 .4rem; color: var(--muted); }
+
+.foot { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.5rem 1.25rem 2.5rem; text-align: center; }
+.foot p { margin: .2rem 0; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
