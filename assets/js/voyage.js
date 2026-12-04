@@ -138,7 +138,9 @@
         '<p class="porte-message" id="msg-p2" role="status"></p></form>';
     }
     return '<section class="etape wrap" aria-labelledby="t-p2"><div class="porte">' +
-      '<p class="eyebrow">Porte 2 · 2026</p><h2 id="t-p2" tabindex="-1">Le contrôle de 2026</h2>' + corps + '</div></section>';
+      '<p class="eyebrow">Porte 2 · 2026</p><h2 id="t-p2" tabindex="-1">Le contrôle de 2026</h2>' + corps +
+      '<p class="porte-option">En option : <a href="vigile/index.html">passer l’interrogatoire « humain ou IA ? » du Vigile</a>. Il ne bloque pas la visite.</p>' +
+      '</div></section>';
   }
 
   function aileFutur() {
