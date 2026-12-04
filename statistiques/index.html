@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Statistiques de fréquentation · Musée des réussites de l'Humanité</title>
+  <link rel="stylesheet" href="../assets/css/museum.css">
+  <link rel="stylesheet" href="statistiques.css">
+</head>
+<body data-page="statistiques">
+  <main id="contenu" class="wrap stats">
+    <p class="eyebrow">Espace réservé · Jury et équipe</p>
+    <h1>Statistiques de fréquentation</h1>
+    <p class="petit">Pages vues par jour, sans cookie de mesure, sans adresse IP ni profil de visiteur. Détail dans la <a href="../confidentialite.html">politique de confidentialité</a>.</p>
+
+    <p class="stats-message" id="message" role="status"></p>
+
+    <form class="stats-connexion" id="connexion" hidden>
+      <label for="mdp">Mot de passe de l'espace statistiques</label>
+      <div class="stats-ligne">
+        <input class="champ" id="mdp" name="mdp" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Se connecter</button>
+      </div>
+    </form>
+
+    <section class="stats-tableau" id="tableau" hidden aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres" class="sr-only">Chiffres clés</h2>
+      <div class="stats-chiffres">
+        <p><span id="total">0</span> pages vues</p>
+        <p><span id="nb-pages">0</span> pages différentes</p>
+        <p><span id="derniere">—</span> dernière visite</p>
+      </div>
+      <div class="stats-deux">
+        <div>
+          <h2>Pages les plus vues</h2>
+          <table><thead><tr><th scope="col">Page</th><th scope="col">Vues</th></tr></thead><tbody id="pages"></tbody></table>
+        </div>
+        <div>
+          <h2>Fréquentation par jour</h2>
+          <table><thead><tr><th scope="col">Jour</th><th scope="col">Vues</th></tr></thead><tbody id="jours"></tbody></table>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="actualiser">Actualiser</button>
+        <button class="btn ghost" type="button" id="deconnexion">Se déconnecter</button>
+      </div>
+    </section>
+  </main>
+  <script src="../assets/js/museum.js" data-root="../"></script>
+  <script src="statistiques.js"></script>
+</body>
+</html>
