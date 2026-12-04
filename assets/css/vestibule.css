@@ -1,0 +1,130 @@
+/* Le vestibule : une salle plein écran, sans défilement. Charte reprise du vol (voir DESIGN.md, section 6). */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-style: normal; font-weight: 600; font-display: swap;
+}
+:root {
+  --encre: #0b1a25; --ivoire: #fcf4e3; --rouille: #b24f31; --ambre: #ffdc92;
+  --titre: "Barlow Condensed", system-ui, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--encre); }
+body { font: 500 16px/1.5 system-ui, sans-serif; color: var(--ivoire); }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ambre); outline-offset: 3px; }
+
+.vestibule { position: fixed; inset: 0; overflow: hidden; }
+.vestibule canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Sans 3D : un décor peint très simple, les objets en liste au centre. */
+.vestibule:not([data-rendu="3d"]) { background: linear-gradient(#d9c8a6 0 60%, #b6a281 60% 100%); }
+.vestibule[data-entre="non"]:not([data-rendu="3d"]) { background: linear-gradient(#35505f 0 60%, #22343f 60% 100%); }
+.vestibule:not([data-rendu="3d"]) canvas { display: none; }
+.vestibule:not([data-rendu="3d"]) .v-reperes { display: flex; flex-direction: column; gap: .8rem; align-items: center; justify-content: center; }
+.vestibule:not([data-rendu="3d"]) .v-repere { position: static; transform: none !important; }
+
+/* Haut : repère du lieu à gauche, Plan et Journal à droite. */
+.v-haut { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  padding: 1rem 1.25rem 2.5rem; background: linear-gradient(rgb(11 26 37 / 78%), rgb(11 26 37 / 0%)); pointer-events: none; }
+.v-haut > * { pointer-events: auto; }
+.v-musee { font-size: .82rem; letter-spacing: .04em; text-decoration: none; opacity: .92; }
+.v-musee:hover { text-decoration: underline; }
+.v-lieu h1 { margin: .1rem 0 0; font: 600 1.6rem/1.1 var(--titre); letter-spacing: .01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; }
+.v-aile { font: 500 .9rem/1.2 system-ui, sans-serif; color: var(--ambre); flex-basis: 100%; }
+.v-annee { font-variant-numeric: tabular-nums; color: var(--ambre); }
+.v-annee::before { content: "· "; color: var(--ivoire); opacity: .6; }
+.v-outils { display: flex; gap: .5rem; }
+
+/* Boutons : même composant partout. */
+.v-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.4rem;
+  font: 600 1rem/1 system-ui, sans-serif; color: var(--ivoire); background: var(--encre); border: 1px solid rgb(252 244 227 / 55%);
+  border-radius: 12px; text-decoration: none; cursor: pointer; transition: background-color .15s, transform .15s; }
+.v-btn:hover { background: #17364a; }
+.v-btn:active { transform: translateY(1px); }
+.v-btn.clair { background: var(--ivoire); color: var(--encre); border-color: var(--ivoire); }
+.v-btn.clair:hover { background: #fff; }
+.v-btn.petit { padding: 0 1rem; font-size: .95rem; }
+.v-btn.rond { width: 44px; padding: 0; font-size: 1.5rem; border-radius: 50%; }
+.v-lien { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; font: 500 .95rem/1 system-ui, sans-serif;
+  color: var(--ivoire); background: rgb(11 26 37 / 62%); border: 0; border-radius: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.v-lien:hover { background: rgb(11 26 37 / 85%); }
+
+/* Repères posés sur les objets (placés par le décor 3D). */
+.v-reperes { position: absolute; inset: 0; pointer-events: none; }
+.v-repere { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem 0 .8rem;
+  font: 600 .95rem/1.1 system-ui, sans-serif; color: var(--ivoire); background: rgb(11 26 37 / 88%); border: 1px solid rgb(252 244 227 / 45%);
+  border-radius: 999px; cursor: pointer; pointer-events: auto; white-space: nowrap; will-change: transform; }
+.v-repere:hover, .v-repere:focus-visible { background: var(--encre); border-color: var(--ambre); }
+.v-puce { width: .7rem; height: .7rem; border-radius: 50%; background: var(--rouille); box-shadow: 0 0 0 3px rgb(178 79 49 / 35%); }
+.v-ferme { font-weight: 500; font-size: .78rem; opacity: .85; }
+[data-entre="oui"] .v-ferme { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .v-puce { animation: v-pouls 2.2s ease-in-out infinite; }
+  @keyframes v-pouls { 50% { box-shadow: 0 0 0 7px rgb(178 79 49 / 0%); } }
+}
+
+/* Fernando, le guide. */
+.v-guide { position: absolute; left: 1.25rem; bottom: 6.2rem; max-width: 21rem; padding: .75rem 1rem; color: var(--encre); background: var(--ivoire);
+  border-radius: 16px 16px 16px 4px; box-shadow: 0 10px 30px rgb(0 0 0 / 28%); }
+.v-guide p { margin: 0; }
+.v-guide-nom { font: 600 .78rem/1 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #8c3a22; margin-bottom: .25rem !important; }
+.v-guide-texte { font-size: .98rem; line-height: 1.4; }
+
+/* Bas : actions de l'objet regardé, aide, liens discrets. */
+.v-bas { position: absolute; inset: auto 0 0 0; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  padding: 3rem 1.25rem .7rem; background: linear-gradient(rgb(11 26 37 / 0%), rgb(11 26 37 / 82%)); pointer-events: none; }
+.v-bas > * { pointer-events: auto; }
+.v-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem .8rem; }
+.v-roue { display: inline-flex; align-items: center; gap: .6rem; }
+.v-annee-choisie { min-width: 4.2ch; text-align: center; font: 600 2rem/1 var(--titre); font-variant-numeric: tabular-nums; color: var(--ambre); }
+.v-aide { margin: 0; max-width: 46rem; text-align: center; font-size: .92rem; text-wrap: balance; }
+.v-pied { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.2rem; font-size: .82rem; }
+.v-pied a { display: inline-flex; align-items: center; min-height: 28px; opacity: .9; }
+.v-infos-bouton { display: none; }
+
+/* Fiches : plan, journal, notice. Elles ont leur propre défilement. */
+.v-fiche { width: min(34rem, calc(100vw - 2rem)); max-height: min(85vh, 46rem); overflow: auto; padding: 1.4rem 1.5rem; color: var(--encre);
+  background: var(--ivoire); border: 0; border-radius: 16px; box-shadow: 0 24px 60px rgb(0 0 0 / 45%); }
+.v-fiche::backdrop { background: rgb(11 26 37 / 62%); }
+.v-fiche h2 { margin: 0 0 .6rem; font: 600 2rem/1.05 var(--titre); }
+.v-fiche h3 { margin: 1.2rem 0 .3rem; font: 600 1.25rem/1.1 var(--titre); }
+.v-fiche p, .v-fiche li { font-size: 1rem; line-height: 1.55; }
+.v-fiche ul { margin: .3rem 0; padding-left: 1.2rem; }
+.v-fiche a { color: #1b3f66; }
+.v-fiche .v-btn { border-color: var(--encre); }
+.v-fiche :focus-visible { outline-color: #1b3f66; }
+.v-rangee { display: flex; flex-wrap: wrap; gap: .5rem; }
+.v-notice-annee { margin: 0 0 .2rem; font-weight: 600; color: #8c3a22; }
+.v-salles span { color: #44505a; font-size: .9rem; }
+.v-plan-dessin { display: block; width: 100%; max-width: 22rem; margin: .4rem 0 .8rem; }
+.v-plan-dessin text { font: 600 10px system-ui, sans-serif; fill: #0b1a25; }
+.v-sans-script { position: fixed; inset: auto 1rem 1rem; padding: 1rem; color: var(--encre); background: var(--ivoire); border-radius: 12px; }
+
+/* Fondu clair en sortant du saut dans le temps. */
+@media (prefers-reduced-motion: no-preference) {
+  html.eclair::after { content: ""; position: fixed; inset: 0; z-index: 300; pointer-events: none; background: #fdf6e6; animation: v-eclair 1500ms ease-out forwards; }
+  @keyframes v-eclair { to { opacity: 0; visibility: hidden; } }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+  .v-haut { padding: .7rem .8rem 2rem; }
+  .v-lieu h1 { font-size: 1.3rem; }
+  .v-musee { display: none; }
+  .v-guide { left: .8rem; right: .8rem; top: 5.4rem; bottom: auto; max-width: none; padding: .6rem .8rem; border-radius: 4px 16px 16px 16px; }
+  .v-guide-texte { font-size: .92rem; }
+  .v-bas { padding: 2.5rem .8rem .6rem; }
+  .v-aide { font-size: .85rem; }
+  .v-infos-bouton { display: inline-flex; min-height: 44px; font-size: .85rem; }
+  .v-pied { display: none; }
+  .infos-ouvertes .v-pied { display: flex; }
+  .v-pied a { min-height: 44px; }
+}
+
+/* Petit écran : les repères ne flottent plus sur les objets, ils se rangent en bas, à portée de pouce. */
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+  .v-reperes { inset: auto .8rem 7.6rem .8rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .v-repere { position: static; transform: none !important; }
+  .v-clavier { display: none; }
+}
