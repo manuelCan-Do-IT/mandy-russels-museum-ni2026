@@ -207,7 +207,7 @@
 
   function suite() {
     var p = etat.portes, reste = [];
-    if (!etat.actif) reste.push('Porte 1 : régler la machine');
+    if (!etat.actif && !arriveeFaite()) reste.push('Porte 1 : régler la machine');
     if (!p.p1) reste.push('L\'aile du passé prouvé, 2006 — 2026', 'Porte 2 : le contrôle de 2026');
     if (!p.p2) reste.push('L\'aile du futur rapporté, 2026 — 2046', 'Porte 3 : la dernière vitrine');
     if (!p.p3) reste.push('Le départ, passeport en main');

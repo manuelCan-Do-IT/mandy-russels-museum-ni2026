@@ -1,13 +1,16 @@
 /*
- * L'arrivée : la scène de départ du musée, en 3D plein écran (three.js, hébergé dans assets/lib/three).
+ * L'arrivée : la scène de départ du musée, en 3D plein écran (three.js r169, dans intro-vol/vendor).
  *
- * Déroulé : une affiche (la Terre, le vaisseau, Fernando), puis le visiteur pilote le vaisseau
- * entre les rochers pendant que le saut se charge, puis le saut dans le temps, puis l'arrivée en 2006.
- * Rien n'est bloquant : les chocs ralentissent seulement la charge, et « Passer l'intro » reste affiché.
+ * Deux sources réunies :
+ *  - le visuel de l'intro « intro-vol » (Terre avec nuages et ombre, vaisseau crème et rouille,
+ *    rochers gris, cadrage derrière le vaisseau, fond bleu-vert) ;
+ *  - le déroulé du musée : Fernando accueille, le visiteur pilote entre les rochers pendant que
+ *    le saut se charge, puis accélération, éclair, et entrée directe dans le musée de 2006.
+ * Rien n'est bloquant : un choc ralentit seulement la charge, et « Passer l'intro » reste affiché.
  *
- * Ce module ne gère que l'image. Les boutons, la fermeture et le mode sans 3D sont dans
- * arrivee-debut.js, qui fonctionne même si ce fichier ne se charge pas.
- * Modèles : assets/modeles (crédits dans assets/modeles/CREDITS.md).
+ * Ce module ne gère que l'image et le son. Les boutons et la sortie sont dans arrivee-debut.js,
+ * qui fonctionne même si ce fichier ne se charge pas.
+ * Fichiers : intro-vol/assets (vaisseau, rochers, Terre) et assets/modeles/fernando.glb. Crédits : mentions-legales.html.
  */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -27,16 +30,16 @@ function lancer() {
   }
 
   // ---------- Réglages ----------
-  const DOSSIER = 'assets/modeles/';
+  const VOL = 'intro-vol/assets/', FERNANDO = 'assets/modeles/fernando.glb';
   const ANNEE_DEPART = 2046, ANNEE_ARRIVEE = 2006;
   const DUREE_CHARGE = 10;                 // secondes de pilotage sans choc
   const PERTE_CHOC = 0.06;                 // part de charge perdue à chaque choc
   const V_AFFICHE = 5, V_PILOTE = 34, V_PLEIN = 64, V_SAUT = 620, V_ARRIVEE = 4;
-  const DUREE_ACCEL = 2400, DUREE_ECLAIR = 420, DUREE_RETOUR = 1500;   // millisecondes
+  const DUREE_ACCEL = 2400, DUREE_ECLAIR = 650;   // millisecondes
   const LONGUEUR = 340;                    // profondeur du champ de rochers
   const N_DECOR = 120;                     // rochers de décor, par forme
   const N_OBSTACLES = 16;
-  const BRUME = 0x060b1f;
+  const BRUME = 0x07141f;
 
   const affAnnee = racine.querySelector('.arrivee-annee');
   const jauge = racine.querySelector('.jauge');
@@ -45,6 +48,8 @@ function lancer() {
   const voile = racine.querySelector('.arrivee-eclair');
   const rouge = racine.querySelector('.arrivee-choc');
   const CONSIGNE = consigne ? consigne.textContent : '';
+  const affScore = racine.querySelector('.arrivee-score b');
+  const boutonSon = racine.querySelector('.arrivee-son');
 
   let graine = 20460;
   const alea = (a = 0, b = 1) => { graine = (graine * 1664525 + 1013904223) % 4294967296; return a + (graine / 4294967296) * (b - a); };
@@ -55,33 +60,35 @@ function lancer() {
   // Cadrages : où sont la caméra, le vaisseau et la Terre à chaque moment. « haut » = écran de téléphone.
   const PLANS = {
     large: {
-      affiche:  { cam: V3([0, 1, 12]),    vise: V3([4, 0, -40]),   fov: 50, nef: V3([7.2, 3.6, -5]),  terre: V3([31, -10, -92]) },
-      pilotage: { cam: V3([0, 2.6, 9.5]), vise: V3([0, -6, -40]),  fov: 62, nef: V3([0, 0, 0]),       terre: V3([0, 16, -200]) },
-      arrive:   { cam: V3([-2, 1.5, 11]), vise: V3([3, -1, -40]),  fov: 52, nef: V3([5.2, 2.8, -4]),  terre: V3([27, -23, -74]) }
+      affiche:  { cam: V3([0, 2.65, 8.5]),  vise: V3([0, 1.35, -14]), fov: 42, nef: V3([0, 0.91, 1.52]), terre: V3([34.5, 12.3, -114]) },
+      pilotage: { cam: V3([0, 2.65, 8.5]),  vise: V3([0, 1.35, -14]), fov: 42, nef: V3([0, 1.5, 1.52]),  terre: V3([34.5, 12.3, -114]) },
+      arrive:   { cam: V3([0, 2.65, 8.5]),  vise: V3([0, 1.35, -14]), fov: 42, nef: V3([0, 1.5, 1.52]),  terre: V3([10, 6, -70]) }
     },
     haut: {
-      affiche:  { cam: V3([0, 0, 14]),    vise: V3([0, -3, -40]),  fov: 66, nef: V3([1.8, -1.6, -3]), terre: V3([5, -40, -92]) },
-      pilotage: { cam: V3([0, 3, 12]),    vise: V3([0, 0.4, -40]), fov: 74, nef: V3([0, 0, 0]),       terre: V3([0, 20, -200]) },
-      arrive:   { cam: V3([0, 0, 14]),    vise: V3([0, -3, -40]),  fov: 66, nef: V3([1.4, -2, -3]),   terre: V3([3, -44, -80]) }
+      affiche:  { cam: V3([0, 2.65, 10.3]), vise: V3([0, 1.35, -14]), fov: 61, nef: V3([0, 0.91, 1.52]), terre: V3([11.2, 12.3, -112]) },
+      pilotage: { cam: V3([0, 2.65, 10.3]), vise: V3([0, 1.35, -14]), fov: 61, nef: V3([0, 1.5, 1.52]),  terre: V3([11.2, 12.3, -112]) },
+      arrive:   { cam: V3([0, 2.65, 10.3]), vise: V3([0, 1.35, -14]), fov: 61, nef: V3([0, 1.5, 1.52]),  terre: V3([3, 6, -70]) }
     }
   };
 
   // ---------- Monde ----------
-  rendu.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  rendu.setPixelRatio(Math.min(1.8, window.devicePixelRatio || 1));
   rendu.setClearColor(0x000000, 0);
-  rendu.toneMapping = THREE.ACESFilmicToneMapping;
+  rendu.outputColorSpace = THREE.SRGBColorSpace;
   const monde = new THREE.Scene();
   monde.fog = new THREE.Fog(BRUME, 90, 300);
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1500);
   monde.add(camera);
 
-  monde.add(new THREE.HemisphereLight(0xa9c8ff, 0x10163a, 1.0));
-  const soleil = new THREE.DirectionalLight(0xfff3df, 3.1);
-  soleil.position.set(-9, 6, 10);
-  monde.add(soleil);
+  monde.add(new THREE.HemisphereLight(0xdbeeff, 0x596370, 1.5));
+  const soleil = new THREE.DirectionalLight(0xffe6bd, 2.4);
+  soleil.position.set(-5, 9, 6);
+  const contre = new THREE.DirectionalLight(0x9bd5ff, 1.0);   // un liseré bleu, côté Terre
+  contre.position.set(6, 3, -8);
+  monde.add(soleil, contre);
 
   // Étoiles : un dôme lointain, en deux tailles.
-  for (const [n, taille, opacite] of [[2400, 1.5, 0.85], [170, 2.8, 1]]) {
+  for (const [n, taille, opacite] of [[2600, 1.3, 0.6], [140, 2.2, 0.8]]) {
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const u = alea(-1, 1), a = alea(0, 6.2832), r = Math.sqrt(1 - u * u);
@@ -89,34 +96,28 @@ function lancer() {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    monde.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xe4edff, size: taille, sizeAttenuation: false, fog: false, transparent: true, opacity: opacite })));
+    monde.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xb8cdda, size: taille, sizeAttenuation: false, fog: false, transparent: true, opacity: opacite })));
   }
 
   // La Terre : une sphère, la photo de la NASA dessus, et un halo bleu pour l'atmosphère.
   const terre = new THREE.Group();
-  const matGlobe = new THREE.MeshStandardMaterial({ color: 0x2a5fc0, roughness: 0.9, metalness: 0, fog: false });
+  const SOLEIL_VU = 'normalize(vec3(-.72,.52,.33))';
+  const matGlobe = new THREE.ShaderMaterial({
+    uniforms: { jour: { value: null }, pret: { value: 0 } },
+    vertexShader: 'varying vec2 vUv;varying vec3 n;varying vec3 v;void main(){vUv=uv;n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=-p.xyz;gl_Position=projectionMatrix*p;}',
+    fragmentShader: 'uniform sampler2D jour;uniform float pret;varying vec2 vUv;varying vec3 n;varying vec3 v;void main(){' +
+      'vec3 nn=normalize(n);float lit=smoothstep(-.19,.8,dot(nn,' + SOLEIL_VU + '));' +
+      'vec3 tex=mix(vec3(.05,.16,.34),texture2D(jour,vUv).rgb,pret);vec3 c=tex*(.012+1.24*lit)+vec3(.002,.006,.014)*(1.-lit);' +
+      'float bord=pow(1.-clamp(dot(nn,normalize(v)),0.,1.),4.7);c+=vec3(.065,.24,.46)*bord*(.09+.91*lit);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'
+  });
   const globe = new THREE.Mesh(new THREE.SphereGeometry(30, 96, 64), matGlobe);
-  globe.rotation.y = -1.9;
-  const ombrageHalo = {
-    vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'varying vec3 vN; uniform float force; void main(){ float i = pow(clamp(0.62 - dot(vN, vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 2.4); gl_FragColor = vec4(0.32, 0.62, 1.0, 1.0) * i * force; }'
-  };
-  const halo = new THREE.Mesh(
-    new THREE.SphereGeometry(30, 64, 48),
-    new THREE.ShaderMaterial({ ...ombrageHalo, uniforms: { force: { value: 1.5 } }, side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false })
-  );
-  halo.scale.setScalar(1.16);
-  const lisere = new THREE.Mesh(
-    new THREE.SphereGeometry(30, 64, 48),
-    new THREE.ShaderMaterial({
-      vertexShader: ombrageHalo.vertexShader,
-      fragmentShader: 'varying vec3 vN; void main(){ float i = pow(1.0 - abs(vN.z), 3.2); gl_FragColor = vec4(0.38, 0.66, 1.0, 1.0) * i * 0.9; }',
-      blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false
-    })
-  );
-  lisere.scale.setScalar(1.006);
-  terre.add(globe, lisere, halo);
-  terre.rotation.z = 0.32;
+  globe.rotation.set(0.16, -1.34, 0.12);
+  const air = new THREE.Mesh(new THREE.SphereGeometry(30.25, 80, 56), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.BackSide,
+    vertexShader: 'varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=-p.xyz;gl_Position=projectionMatrix*p;}',
+    fragmentShader: 'varying vec3 n;varying vec3 v;void main(){float a=pow(clamp(1.-abs(dot(normalize(n),normalize(v))),0.,1.),7.)*(.09+.91*smoothstep(-.19,.8,dot(normalize(n),' + SOLEIL_VU + ')));gl_FragColor=vec4(.30,.66,.97,a*.7);}'
+  }));
+  terre.add(globe, air);
   monde.add(terre);
 
   // Rochers de décor et obstacles : au départ des formes simples, remplacées par les vrais modèles.
@@ -134,8 +135,8 @@ function lancer() {
         x: Math.cos(angle) * rayon * 1.6, y: Math.sin(angle) * rayon * 0.75, z: alea(-LONGUEUR, 24),
         t: 0.5 + Math.pow(alea(), 3) * 5, a: alea(0, 6.2832), b: alea(0, 6.2832), va: alea(-0.4, 0.4), vb: alea(-0.4, 0.4)
       });
-      const l = alea(0.45, 0.95);
-      maille.setColorAt(i, couleur.setRGB(l, l * alea(0.9, 1), l * alea(0.82, 1)));
+      const l = alea(0.6, 1.05);
+      maille.setColorAt(i, couleur.setRGB(l, l, l));
     }
     maille.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     maille.frustumCulled = false;
@@ -147,7 +148,7 @@ function lancer() {
   const listeObstacles = [];
   for (let i = 0; i < N_OBSTACLES; i++) {
     listeObstacles.push({ x: 0, y: 0, z: 400, t: 0, a: alea(0, 6.2832), b: alea(0, 6.2832), va: alea(-0.9, 0.9), vb: alea(-0.9, 0.9), touche: false });
-    obstacles.setColorAt(i, couleur.setRGB(1, alea(0.78, 0.9), alea(0.62, 0.78)));
+    obstacles.setColorAt(i, couleur.setRGB(1.15, alea(1.0, 1.1), alea(0.92, 1.02)));
   }
   obstacles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   obstacles.frustumCulled = false;
@@ -181,13 +182,13 @@ function lancer() {
     x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   }
-  const feu = new THREE.Sprite(new THREE.SpriteMaterial({ map: pastille('rgba(255,255,255,1)', 'rgba(120,200,255,0.55)'), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true }));
+  const feu = new THREE.Sprite(new THREE.SpriteMaterial({ map: pastille('rgba(255,244,198,1)', 'rgba(248,156,76,0.5)'), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true }));
   const flamme = new THREE.Mesh(
-    new THREE.ConeGeometry(0.2, 1, 14, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })
+    new THREE.ConeGeometry(0.11, 1, 14, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xffc27a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })
   );
   flamme.rotation.x = -Math.PI / 2;   // la pointe vers l'arrière
-  const lueur = new THREE.PointLight(0x8fd0ff, 6, 16);
+  const lueur = new THREE.PointLight(0xffb070, 3, 10);
   nef.add(feu, flamme, lueur);
   monde.add(nef);
 
@@ -206,9 +207,26 @@ function lancer() {
 
   // ---------- Chargement des modèles ----------
   const chargeur = new GLTFLoader();
-  const modele = (f) => new Promise((ok) => chargeur.load(DOSSIER + f, ok, undefined, () => ok(null)));
-  const photo = new Promise((ok) => new THREE.TextureLoader().load(DOSSIER + 'terre.jpg', ok, undefined, () => ok(null)));
+  const modele = (f) => new Promise((ok) => chargeur.load(f, ok, undefined, () => ok(null)));
+  const photo = new Promise((ok) => new THREE.TextureLoader().load(VOL + 'earth.jpg', ok, undefined, () => ok(null)));
 
+  function repeindre(o) {   // remplace le rose du modèle par crème, rouille et gris-bleu
+    const PALETTE = { '180,96,155': [223, 215, 193], '129,64,112': [178, 79, 49], '63,63,63': [61, 81, 91], '116,116,116': [152, 168, 173], '35,35,35': [31, 45, 56] };
+    o.traverse((m) => {
+      if (!m.isMesh || !m.material.map || !m.material.map.image) return;
+      const mat = m.material.clone(), im = mat.map.image, c = document.createElement('canvas');
+      c.width = im.width; c.height = im.height;
+      const g = c.getContext('2d');
+      g.drawImage(im, 0, 0);
+      const px = g.getImageData(0, 0, c.width, c.height), a = px.data;
+      for (let i = 0; i < a.length; i += 4) { const neuf = PALETTE[a[i] + ',' + a[i + 1] + ',' + a[i + 2]]; if (neuf) a.set(neuf, i); }
+      g.putImageData(px, 0, 0);
+      const t = new THREE.CanvasTexture(c);
+      t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter;
+      mat.map = t; mat.metalness = 0.12; mat.roughness = 0.85;
+      m.material = mat;
+    });
+  }
   function adoucir(o) {   // sans décor à refléter, un métal paraît noir : on le rend mat
     o.traverse((m) => { if (m.isMesh && m.material) { m.material.metalness = 0.05; m.material.roughness = 0.62; } });
   }
@@ -221,25 +239,24 @@ function lancer() {
     g.center(); g.computeBoundingSphere();
     const k = 1 / g.boundingSphere.radius;
     g.scale(k, k, k);
-    m.material.metalness = 0; m.material.roughness = 1;
-    return { g, mat: m.material };
+    return { g, mat: new THREE.MeshStandardMaterial({ color: 0x8e8071, flatShading: true, roughness: 0.98 }) };
   }
 
   let pret = false, departDemande = false;
-  Promise.all([modele('vaisseau.glb'), modele('fernando.glb'), modele('rocher-1.glb'), modele('rocher-4.glb'), photo]).then(([v, f, r1, r4, image]) => {
+  Promise.all([modele(VOL + 'ship.glb'), modele(FERNANDO), modele(VOL + 'rock1.glb'), modele(VOL + 'rock2.glb'), photo]).then(([v, f, r1, r4, image]) => {
     if (image) {
       image.colorSpace = THREE.SRGBColorSpace;
-      image.anisotropy = Math.min(8, rendu.capabilities.getMaxAnisotropy());
-      matGlobe.map = image; matGlobe.color.set(0xffffff); matGlobe.needsUpdate = true;
+      image.anisotropy = Math.min(4, rendu.capabilities.getMaxAnisotropy());
+      matGlobe.uniforms.jour.value = image; matGlobe.uniforms.pret.value = 1;
     }
     if (v) {
-      adoucir(v.scene);
+      repeindre(v.scene);
       const boite = new THREE.Box3().setFromObject(v.scene);
       const dim = boite.getSize(new THREE.Vector3());
       v.scene.position.sub(boite.getCenter(new THREE.Vector3()));
       const pivot = new THREE.Group();
       pivot.add(v.scene);
-      pivot.scale.setScalar(4.2 / Math.max(dim.x, dim.y, dim.z));
+      pivot.scale.setScalar(2.95 / dim.x);
       coque.add(pivot);
     } else {
       const secours = new THREE.Mesh(new THREE.ConeGeometry(0.6, 2.8, 6), new THREE.MeshStandardMaterial({ color: 0xe9effc, roughness: 0.5, flatShading: true }));
@@ -284,9 +301,75 @@ function lancer() {
     if (salut) salut.reset().play(); else if (repos) repos.play();
   }
 
+  // ---------- Sons : fabriqués par le code (aucun fichier). Ils démarrent au clic et se coupent d'un bouton. ----------
+  let audio = null, sortie = null, moteur = null, sonActif = true;
+  function ouvrirSon() {
+    if (audio) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      audio = new Ctx();
+      sortie = audio.createGain(); sortie.gain.value = sonActif ? 0.5 : 0; sortie.connect(audio.destination);
+      const osc = audio.createOscillator(), filtre = audio.createBiquadFilter(), g = audio.createGain();
+      osc.type = 'sawtooth'; osc.frequency.value = 48;
+      filtre.type = 'lowpass'; filtre.frequency.value = 240;
+      g.gain.value = 0;
+      osc.connect(filtre); filtre.connect(g); g.connect(sortie); osc.start();
+      moteur = { osc, filtre, g };
+    } catch (e) { audio = null; }
+  }
+  function souffle(duree) {   // un bruit blanc de la durée voulue
+    const n = Math.floor(audio.sampleRate * duree), tampon = audio.createBuffer(1, n, audio.sampleRate), d = tampon.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = audio.createBufferSource(); s.buffer = tampon;
+    return s;
+  }
+  function note(type, f0, f1, duree, volume, quand) {   // une note qui glisse de f0 à f1 et s'éteint
+    const t = audio.currentTime + (quand || 0), o = audio.createOscillator(), g = audio.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + duree);
+    g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(0.001, t + duree);
+    o.connect(g); g.connect(sortie); o.start(t); o.stop(t + duree + 0.05);
+  }
+  function sonMoteur(force) {
+    if (!moteur) return;
+    const t = audio.currentTime;
+    moteur.g.gain.setTargetAtTime(force > 0 ? 0.05 + force * 0.1 : 0, t, 0.15);
+    moteur.osc.frequency.setTargetAtTime(48 + force * 80, t, 0.2);
+    moteur.filtre.frequency.setTargetAtTime(240 + force * 1500, t, 0.2);
+  }
+  function sonChoc() {
+    if (!audio) return;
+    const t = audio.currentTime, s = souffle(0.25), filtre = audio.createBiquadFilter(), g = audio.createGain();
+    filtre.type = 'lowpass'; filtre.frequency.value = 700;
+    g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    s.connect(filtre); filtre.connect(g); g.connect(sortie); s.start(t);
+    note('sine', 140, 40, 0.22, 0.5);
+  }
+  function sonPoint() { if (audio) note('sine', 880, 1320, 0.09, 0.05); }
+  function sonSaut() {   // une montée pendant l'accélération, puis un grand coup sourd sous l'éclair
+    if (!audio) return;
+    const t = audio.currentTime, d = DUREE_ACCEL / 1000;
+    const s = souffle(d + 0.7), filtre = audio.createBiquadFilter(), g = audio.createGain();
+    filtre.type = 'bandpass'; filtre.Q.value = 0.8;
+    filtre.frequency.setValueAtTime(300, t); filtre.frequency.exponentialRampToValueAtTime(5000, t + d);
+    g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.45, t + d); g.gain.exponentialRampToValueAtTime(0.001, t + d + 0.65);
+    s.connect(filtre); filtre.connect(g); g.connect(sortie); s.start(t);
+    const o = audio.createOscillator(), go = audio.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(990, t + d);
+    go.gain.setValueAtTime(0.001, t); go.gain.exponentialRampToValueAtTime(0.14, t + d); go.gain.exponentialRampToValueAtTime(0.001, t + d + 0.1);
+    o.connect(go); go.connect(sortie); o.start(t); o.stop(t + d + 0.2);
+    note('sine', 90, 30, 0.6, 0.9, d);
+  }
+  if (boutonSon) boutonSon.addEventListener('click', () => {
+    sonActif = !sonActif;
+    boutonSon.setAttribute('aria-pressed', String(sonActif));
+    boutonSon.textContent = sonActif ? 'Son : oui' : 'Son : non';
+    if (sortie) sortie.gain.value = sonActif ? 0.5 : 0;
+  });
+
   // ---------- État ----------
   let mode = 'affiche', vitesse = V_AFFICHE, charge = 0, choc = 0, temps = 0, saut = null, haut = false;
-  let cibleX = 0, cibleY = 0, visX = 0, visY = 0, message = 0;
+  let cibleX = 0, cibleY = 0, visX = 0, visY = 0, message = 0, score = 0, couloir = 3.4;
   const touches = {};
   const cur = { cam: new THREE.Vector3(), vise: new THREE.Vector3(), nef: new THREE.Vector3(), terre: new THREE.Vector3(), fov: 50, coinY: 0 };
   const dir = new THREE.Vector3(), aide = new THREE.Object3D(), tmp = new THREE.Vector3();
@@ -319,15 +402,14 @@ function lancer() {
 
   function semer(o, loin) {   // replace un obstacle devant le vaisseau
     const vise = alea() < 0.5;
-    const lx = haut ? 3.2 : 7.2, ly = haut ? 4.2 : 3.4;
-    o.x = vise ? borne(nef.position.x + alea(-1.6, 1.6), -lx, lx) : alea(-lx, lx);
-    o.y = vise ? borne(nef.position.y + alea(-1.2, 1.2), -ly, ly) : alea(-ly, ly);
+    o.x = vise ? borne(nef.position.x + alea(-1, 1), -couloir, couloir) : alea(-couloir, couloir);
+    o.y = vise ? borne(nef.position.y + alea(-0.8, 0.8), 0.1, 3) : alea(0.1, 3);
     o.z = loin;
-    o.t = alea(1.1, 2.3);
-    o.touche = false; o.eclat = 0;
+    o.t = alea(0.6, 1.25);
+    o.touche = false; o.eclat = 0; o.compte = false;
   }
 
-  function image(dt) {
+  function image(dt, reel = dt) {   // dt = pas d'animation (plafonné), reel = temps vraiment écoulé
     temps += dt;
     const p = plan();
     const pilote = mode === 'pilotage';
@@ -341,7 +423,7 @@ function lancer() {
     const poussee = borne((vitesse - V_PLEIN) / (V_SAUT - V_PLEIN), 0, 1);
     const avance = vitesse * dt;
     if (pilote) {
-      charge = Math.min(1, charge + dt / DUREE_CHARGE);
+      charge = Math.min(1, charge + reel / DUREE_CHARGE);   // sur une machine lente, l'intro ne dure pas plus longtemps
       ecrireCharge();
       if (message > 0) { message -= dt; if (message <= 0) dire(CONSIGNE); }
       else if (charge > 0.82) dire('Saut imminent');
@@ -352,10 +434,13 @@ function lancer() {
     cur.cam.lerp(p.cam, k); cur.vise.lerp(p.vise, k); cur.nef.lerp(p.nef, k);
     cur.fov += (p.fov - cur.fov) * k;
     tmp.copy(p.terre);
-    if (pilote || mode === 'saut') tmp.z += charge * 60 + (saut ? saut.elan * 105 : 0);   // la Terre grossit : on fonce dessus
+    if (pilote || mode === 'saut') {   // la Terre grossit et vient au centre : on fonce dessus
+      const elan = saut ? saut.elan : 0;
+      tmp.z += charge * 18 + elan * 62; tmp.x -= elan * p.terre.x * 0.7; tmp.y -= elan * 5;
+    }
     cur.terre.lerp(tmp, saut ? Math.min(1, k * 3) : k * 0.7);
     terre.position.copy(cur.terre);
-    globe.rotation.y += dt * 0.02;
+    globe.rotation.y += dt * 0.006;
 
     // Pilotage : la souris ou le doigt donnent la cible, le clavier la déplace.
     if (pilote) {
@@ -366,8 +451,9 @@ function lancer() {
     }
     const recul = cur.cam.z - cur.nef.z;
     const demiH = Math.tan(THREE.MathUtils.degToRad(p.fov / 2)) * recul, demiL = demiH * camera.aspect;
-    const ampX = pilote ? Math.min(7.4, demiL * 0.8) : (mode === 'saut' ? 0 : 0.45);
-    const ampY = pilote ? Math.min(3.6, demiH * 0.6) : (mode === 'saut' ? 0 : 0.3);
+    couloir = Math.min(3.8, demiL * 0.8);
+    const ampX = pilote ? couloir : (mode === 'saut' ? 0 : 0.3);
+    const ampY = pilote ? 1.4 : (mode === 'saut' ? 0 : 0.15);
     const vx = cibleX * ampX, vy = -cibleY * ampY;
     const suivi = 1 - Math.exp(-dt * 6);
     const ecartX = vx - visX, ecartY = vy - visY;
@@ -380,13 +466,15 @@ function lancer() {
     );
     orienter(k);
     coque.rotation.set(-ecartY * 0.09, 0, borne(ecartX * 0.13, -0.9, 0.9) + Math.sin(temps * 0.9) * 0.04);
-    const jet = pilote ? 0.7 + charge * 0.8 : (mode === 'saut' ? 1.6 + poussee * 5 : 0.45);
+    const jet = pilote ? 0.6 + charge * 0.7 : (mode === 'saut' ? 1.4 + poussee * 4 : 0.45);
+    sonMoteur(pilote ? 0.25 + charge * 0.45 : (mode === 'saut' ? 0.7 + poussee * 0.3 : 0));
     flamme.scale.set(1 + poussee, jet, 1 + poussee);
-    flamme.position.set(0, 0, -1.6 - jet / 2);
-    feu.position.set(0, 0, -1.75);
-    feu.scale.setScalar(0.6 + jet * 0.45 + Math.sin(temps * 31) * 0.05);
-    lueur.position.set(0, 0, -2);
-    lueur.intensity = 5 + jet * 6;
+    flamme.position.set(0, -0.05, -1.12 - jet / 2);
+    feu.position.set(0, -0.05, -1.15);
+    const halo = 0.56 + jet * 0.4 + Math.sin(temps * 31) * 0.03;
+    feu.scale.set(halo, halo * 0.4, 1);
+    lueur.position.set(0, 0, -1.6);
+    lueur.intensity = 1.5 + jet * 2.5;
 
     // Rochers de décor.
     for (const d of decors) {
@@ -409,12 +497,18 @@ function lancer() {
       if (o.z < 300) {
         o.z += avance;
         if (pilote && !o.touche && Math.abs(o.z - nef.position.z) < o.t * 0.75 + 0.9) {
-          const dx = o.x - nef.position.x, dy = o.y - nef.position.y, r = o.t * 0.78 + 1.05;
+          const dx = o.x - nef.position.x, dy = (o.y - nef.position.y) * 1.6, r = o.t * 0.78 + 0.95;
           if (dx * dx + dy * dy < r * r) {
             o.touche = true; o.eclat = 1; choc = 1;
             charge = Math.max(0, charge - PERTE_CHOC);
             dire('Touché : la charge ralentit', 1.3);
+            sonChoc();
           }
+        }
+        if (pilote && !o.touche && !o.compte && o.z > nef.position.z + 1.2) {   // rocher évité
+          o.compte = true; score += 10;
+          if (affScore) affScore.textContent = score;
+          sonPoint();
         }
         if (o.eclat > 0) o.eclat = Math.max(0, o.eclat - dt * 5);   // un rocher touché se brise aussitôt
         if (o.z > 7) { if (pilote) semer(o, -alea(230, 300)); else { o.z = 400; o.t = 0; } }
@@ -471,9 +565,10 @@ function lancer() {
     mode = 'saut'; charge = 1; ecrireCharge();
     racine.setAttribute('data-etat', 'saut');
     pont.annoncer('Le vaisseau accélère et remonte le temps.');
+    sonSaut();
     dire('Saut dans le temps');
     saut = { debut: performance.now(), bascule: false, minuteur: 0, elan: 0 };
-    saut.minuteur = setTimeout(terminer, DUREE_ACCEL + DUREE_ECLAIR + DUREE_RETOUR + 700);
+    saut.minuteur = setTimeout(terminer, DUREE_ACCEL + DUREE_ECLAIR + 500);
   }
   function avancer(maintenant) {
     if (!saut) return;
@@ -486,10 +581,6 @@ function lancer() {
       voile.style.opacity = Math.max(0, (q - 0.8) / 0.2).toFixed(2);
     } else if (t < DUREE_ACCEL + DUREE_ECLAIR) {
       voile.style.opacity = 1; ecrireAnnee(ANNEE_ARRIVEE);
-      if (!saut.bascule) { saut.bascule = true; poser(); }
-    } else if (t < DUREE_ACCEL + DUREE_ECLAIR + DUREE_RETOUR) {
-      const q = (t - DUREE_ACCEL - DUREE_ECLAIR) / DUREE_RETOUR;
-      voile.style.opacity = (1 - doux(q)).toFixed(2);
     } else terminer();
   }
   function poser() {   // sous l'éclair blanc, on change de décor : la Terre de 2006 est là
@@ -499,25 +590,22 @@ function lancer() {
     caler();
     ecrireAnnee(ANNEE_ARRIVEE);
   }
-  function terminer() {
+  function terminer() {   // l'écran est blanc : on laisse la main, la page du musée s'ouvre dessous
     if (!saut) return;
     clearTimeout(saut.minuteur);
-    if (!saut.bascule) poser();
-    saut = null;
-    voile.style.opacity = 0;
-    saluer();
+    saut = null; arrete = true;
+    voile.style.opacity = 1;
     pont.arrive();
-    if (calme) image(0);
   }
 
   // ---------- Boucle ----------
   let enAttente = 0, dernier = 0, arrete = false;
   function boucle(t) {
     enAttente = 0;
-    const dt = dernier ? Math.min(0.1, (t - dernier) / 1000) : 0.016;
+    const brut = dernier ? (t - dernier) / 1000 : 0.016;
     dernier = t;
     avancer(t);
-    image(dt);
+    image(Math.min(0.1, brut), Math.min(1, brut));
     planifier();
   }
   function planifier() {
@@ -548,11 +636,9 @@ function lancer() {
   function partir() {
     if (!pret) { departDemande = true; return; }
     if (mode !== 'affiche') return;
-    if (calme) {   // moins de mouvement demandé : pas de pilotage, on arrive directement
-      mode = 'arrive'; caler(); ecrireAnnee(ANNEE_ARRIVEE); saluer(); pont.arrive(); image(0);
-      return;
-    }
-    mode = 'pilotage'; charge = 0; cibleX = 0; cibleY = 0;
+    if (calme) { pont.arrive(); return; }   // moins de mouvement demandé : pas de pilotage, on entre directement
+    ouvrirSon();
+    mode = 'pilotage'; charge = 0; score = 0; cibleX = 0; cibleY = 0.2;
     racine.setAttribute('data-etat', 'pilotage');
     pont.annoncer('Pilotez le vaisseau avec la souris, le doigt ou les flèches du clavier. Le saut se déclenche tout seul.');
     listeObstacles.forEach((o, i) => semer(o, -110 - i * 15));
@@ -588,6 +674,7 @@ function lancer() {
       window.removeEventListener('keydown', surAppui);
       window.removeEventListener('keyup', surRelache);
       window.removeEventListener('resize', taille);
+      if (audio) audio.close();
       rendu.dispose();
     }
   };

@@ -9,6 +9,8 @@ secrets/
 # Dépendances et fichiers générés
 node_modules/
 vendor/
+# Exception : la librairie three.js livrée avec l'intro
+!intro-vol/vendor/
 dist/
 
 # Système / éditeur

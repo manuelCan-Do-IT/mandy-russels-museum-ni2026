@@ -16,7 +16,9 @@ const canvas = scene && scene.querySelector('canvas.vol-3d');
 const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const avant = window.Vol;   // la scène 2D, déjà en place
 
-if (scene && canvas && !calme && !(avant && avant.etat && avant.etat().mode === 'saut')) demarrer();
+const dejaArrive = document.documentElement.classList.contains('arrive');   // la scène est masquée : inutile de la lancer
+if (dejaArrive) { /* rien */ }
+else if (scene && canvas && !calme && !(avant && avant.etat && avant.etat().mode === 'saut')) demarrer();
 else if (scene) scene.setAttribute('data-rendu', '2d');
 
 function demarrer() {

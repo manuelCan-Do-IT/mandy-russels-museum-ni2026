@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Musée des réussites de l’Humanité · Vol vers 2006</title>
+    <link rel="stylesheet" href="./vol.css" />
+  </head>
+  <body data-entree="../voyage.html">
+    <header>
+      <span class="destination">Terre en vue</span
+      ><button id="saut">Passer l’intro</button>
+    </header>
+    <main>
+      <canvas
+        aria-label="Vue depuis l’arrière du vaisseau, la Terre en face."
+      ></canvas>
+      <div
+        class="guide"
+        id="guide"
+        role="group"
+        aria-label="Diriger le vaisseau"
+      >
+        <button id="gauche" aria-label="Esquiver à gauche">←</button
+        ><span>Esquiver</span
+        ><button id="droite" aria-label="Esquiver à droite">→</button>
+      </div>
+      <section class="arrivee" id="arrivee" hidden tabindex="-1">
+        <p>Première salle</p>
+        <h1>2006</h1>
+        <button id="rejouer">Revoir l’approche</button>
+      </section>
+    </main>
+    <a href="#sources" id="credit" class="credits">Crédits</a>
+    <dialog id="sources" class="notice">
+      <h2>Crédits du vol</h2>
+      <p>
+        Vaisseau et rochers du
+        <a href="https://quaternius.com/packs/ultimatespacekit.html"
+          >Ultimate Space Kit de Quaternius</a
+        >, CC0. Couleurs du vaisseau adaptées.
+      </p>
+      <p>
+        Terre ©
+        <a href="https://www.solarsystemscope.com/textures/"
+          >Solar System Scope</a
+        >, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Cartes de jour et de nuages combinées et affichées sur une sphère
+        éclairée.
+      </p>
+      <p>Three.js, <a href="./licences/three-MIT.txt">licence MIT</a>.</p>
+      <button id="fermer">Fermer</button>
+    </dialog>
+    <script src="./interface.js"></script>
+    <!-- The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="./vol.js"></script>
+  </body>
+</html>

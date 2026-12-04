@@ -6,6 +6,15 @@
   <title>Le voyage 2006 → 2046 · Musée des réussites de l'Humanité</title>
   <meta name="description" content="La visite guidée du musée : trois portes, deux ailes et un passeport à tamponner, de 2006 à 2046.">
   <link rel="stylesheet" href="assets/css/museum.css">
+  <script>
+    /* On arrive de l'intro (voir assets/js/arrivee-debut.js) : pas de seconde scène spatiale, on entre directement,
+       dans un fondu blanc la première fois. */
+    try {
+      var v = sessionStorage.getItem('intro-vue');
+      if (v === 'eclair') { sessionStorage.setItem('intro-vue', 'vol'); document.documentElement.classList.add('eclair'); }
+      if (v === 'eclair' || v === 'vol') document.documentElement.classList.add('arrive');
+    } catch (e) { /* pas de mémoire de session : la page s'affiche normalement */ }
+  </script>
   <!-- three.js est hébergé ici même, dans assets/lib/three : aucune ressource externe. -->
   <script type="importmap">
     { "imports": { "three": "./assets/lib/three/build/three.module.js", "three/addons/": "./assets/lib/three/examples/jsm/" } }
@@ -33,7 +42,10 @@
   </main>
   <script src="assets/js/museum.js"></script>
   <script src="assets/js/vol.js"></script>
-  <script type="module" src="assets/js/vol3d.js"></script>
+  <script type="module">
+    // La scène 3D du vaisseau ne se charge que si elle s'affiche (après l'intro, on entre directement).
+    if (!document.documentElement.classList.contains('arrive')) import('./assets/js/vol3d.js');
+  </script>
   <script src="assets/js/voyage.js"></script>
 </body>
 </html>

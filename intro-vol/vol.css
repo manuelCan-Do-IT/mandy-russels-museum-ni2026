@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  color: #fcf4e3;
+  background: #06121e
+    radial-gradient(ellipse at 78% 48%, #133b53 0%, #091e2e 42%, #040c16 91%);
+  font-family: system-ui, sans-serif;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+header,
+.guide,
+.arrivee {
+  position: fixed;
+  z-index: 1;
+}
+header {
+  inset: clamp(16px, 4vh, 42px) 4vw auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.destination {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 5px #071521;
+}
+button {
+  color: inherit;
+  background: #0b1a25;
+  border: 1px solid #879597;
+  border-radius: 4px;
+  padding: 0 16px;
+  min-height: 44px;
+  font:
+    500 15px/1 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+button:hover,
+button:active {
+  background: #263c49;
+}
+button:focus-visible {
+  outline: 3px solid #ffdc92;
+  outline-offset: 3px;
+}
+.guide {
+  bottom: max(28px, 5vh);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 5px;
+  background: #07131dd9;
+  white-space: nowrap;
+}
+.guide span {
+  font-size: 15px;
+}
+.guide button {
+  min-width: 46px;
+  padding: 0;
+  font:
+    500 22px/1 system-ui,
+    sans-serif;
+  touch-action: none;
+}
+.arrivee {
+  top: 43%;
+  left: 7%;
+  text-shadow: 0 2px 6px #05131e;
+}
+.arrivee h1 {
+  font-size: clamp(64px, 11vw, 150px);
+  margin: 0;
+  font-weight: 550;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+.arrivee p {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.arrivee button {
+  margin-top: 22px;
+}
+[hidden] {
+  display: none !important;
+}
+.credits {
+  position: fixed;
+  right: 4vw;
+  bottom: 2vh;
+  z-index: 2;
+  color: #fff4db;
+  font: 12px system-ui;
+  text-decoration: underline;
+  text-shadow: 0 1px 3px #000;
+}
+.notice {
+  position: fixed;
+  inset: 22% max(8%, 24px) auto;
+  background: #0c1a25;
+  color: #fcf4e3;
+  padding: 22px;
+  max-width: 640px;
+  margin: auto;
+  border: 1px solid #879597;
+  border-radius: 4px;
+}
+.notice a {
+  display: inline-block;
+  line-height: 1.4;
+  color: inherit;
+}
+.notice::backdrop {
+  background: #0007;
+}
+@media (max-width: 600px) {
+  header {
+    inset: 16px 16px auto;
+  }
+  .guide {
+    bottom: 45px;
+  }
+  .credits {
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

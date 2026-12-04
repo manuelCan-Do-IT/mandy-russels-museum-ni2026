@@ -19,7 +19,9 @@ confidentialite.html     Politique de confidentialité (brouillon à compléter)
 assets/css/museum.css    ⭐ La charte commune : couleurs, polices, composants
 assets/js/museum.js      ⭐ Le script commun : menu, pied de page, partage, salles, œuvres, guide, passeport
 assets/js/voyage.js      La logique du voyage guidé (l'apparence est dans museum.css)
-assets/js/arrivee.js     La scène de départ en 3D plein écran (accueil) : affiche, pilotage, saut vers 2006 ; arrivee-debut.js gère ses boutons
+assets/js/arrivee.js     La scène de départ en 3D plein écran (accueil) : Fernando accueille, pilotage entre les rochers, score, sons, saut vers 2006
+assets/js/arrivee-debut.js  Décide si la scène s'affiche, gère ses boutons et la sortie vers voyage.html. Rejouer : index.html?rejouer
+intro-vol/               Le visuel de la scène : vaisseau, rochers, Terre, librairie three.js r169, crédits et licences (et la maquette d'origine, intro-vol/index.html)
 assets/js/vol3d.js       La scène 3D du vaisseau de voyage.html (three.js) ; assets/js/vol.js est la version 2D de secours
 assets/lib/three/        La librairie 3D three.js (licence MIT), hébergée chez nous
 assets/modeles/          Modèles 3D .glb et image de la Terre : chaque fichier doit avoir sa ligne dans CREDITS.md

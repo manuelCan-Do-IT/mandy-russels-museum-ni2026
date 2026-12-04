@@ -140,7 +140,7 @@
     var entete =
       '<a class="skip-link" href="#contenu">Aller au contenu</a>' +
       '<header class="site-header"><div class="wrap">' +
-      '<a class="marque" href="' + ROOT + 'index.html">Musée des réussites de l\'Humanité <span>2006 — 2046</span></a>' +
+      '<a class="marque" href="' + ROOT + 'index.html?rejouer">Musée des réussites de l\'Humanité <span>2006 — 2046</span></a>' +
       '<nav class="site-nav" aria-label="Navigation principale"><ul>' +
       '<li><a href="' + ROOT + 'voyage.html"' + courantVoyage + '>Voyage</a></li>' +
       '<li><a href="' + ROOT + 'index.html#salles">Salles</a></li>' +

@@ -505,3 +505,58 @@ html.intro .arrivee {
 /* La scène du voyage : la version 2D de secours ne s'affiche que si la 3D n'a pas pu démarrer. */
 .scene-vol canvas.vol-2d { display: none; }
 .scene-vol[data-rendu="2d"] canvas.vol-2d { display: block; }
+
+/* ---------- L'arrivée, habillage final : palette de l'intro validée (nuit bleu-vert, crème, ambre), angles adoucis ---------- */
+html.intro .arrivee {
+  --text: #fcf4e3; --muted: #b9c5c8; --line: #879597; --accent: #ffdc92; --on-accent: #0b1a25; --focus: #ffdc92;
+  color: var(--text);
+  background: #06121e radial-gradient(ellipse at 78% 48%, #133b53 0%, #091e2e 42%, #040c16 91%);
+}
+.arrivee .btn { border-radius: 12px; box-shadow: none; }
+.arrivee .btn.ghost { color: var(--text); border: 1px solid var(--line); background: rgb(11 26 37 / 70%); }
+.arrivee .btn.ghost:hover { background: #263c49; }
+.arrivee .billet { border: 0; border-radius: 999px; padding: .3rem 1rem .35rem; background: rgb(252 244 227 / 10%); color: var(--text); }
+.arrivee-affiche { width: min(34rem, 40%); }
+.arrivee-accroche { color: var(--muted); }
+.jauge { border-radius: 999px; border-color: var(--line); background: rgb(11 26 37 / 75%); }
+.jauge-niveau { border-radius: 999px; background: linear-gradient(90deg, #f89c4c, var(--accent)); }
+.arrivee[data-etat="saut"] .jauge-niveau { background: var(--text); }
+.arrivee-eclair { z-index: 5; background: radial-gradient(circle at 50% 50%, #ffffff, #fdf6e6 60%, #f3e3bd); }
+.arrivee-choc { box-shadow: inset 0 0 9rem 1rem rgb(248 110 60 / 65%); }
+
+/* Fernando parle : une bulle au-dessus de lui, seulement sur l'affiche de départ. */
+.arrivee-bulle { right: calc(27vh + 2rem); bottom: 24vh; width: min(21rem, 34vw); transform: translateY(1rem); }
+.arrivee[data-etat="affiche"] .arrivee-bulle { opacity: 1; visibility: visible; transform: none; transition-delay: 600ms; }
+.arrivee-bulle p { margin: 0; padding: 1rem 1.2rem; border-radius: 18px 18px 4px 18px; background: #fcf4e3; color: #0b1a25; font-size: 1rem; line-height: 1.45; box-shadow: 0 .6rem 2rem rgb(0 0 0 / 35%); }
+
+/* Pendant le vol : le score en haut à gauche, les outils en haut à droite. */
+.arrivee-score { position: absolute; top: 1.3rem; left: 1.6rem; margin: 0; font-family: var(--mono); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-align: left; }
+.arrivee-score b { display: block; font-family: var(--display); font-size: 2.4rem; letter-spacing: 0; color: var(--accent); line-height: 1; }
+.arrivee-outils { position: absolute; top: 1.2rem; right: 1.4rem; display: flex; gap: .6rem; z-index: 2; }
+.arrivee-passer { position: static; }
+.arrivee[data-etat="saut"] .arrivee-outils { display: none; }
+.arrivee-credits { position: absolute; left: 1.6rem; bottom: 1rem; font-size: .8rem; color: var(--muted); z-index: 2; }
+.arrivee[data-etat="pilotage"] .arrivee-credits, .arrivee[data-etat="saut"] .arrivee-credits { display: none; }
+.arrivee:not([data-rendu="3d"])::before { background: radial-gradient(circle at 34% 30%, #7fb6d8, #2c6f9c 38%, #123e5c 62%, #071a29 78%); box-shadow: 0 0 5rem .5rem rgb(76 168 247 / 25%); }
+
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+  .arrivee-affiche { width: auto; top: 4.4rem; }
+  .arrivee-bulle { right: 1rem; left: 1rem; width: auto; bottom: calc(27vh + .5rem); }
+  .arrivee-bulle p { font-size: .95rem; padding: .8rem 1rem; }
+  .arrivee-outils { top: .8rem; right: .8rem; }
+  .arrivee-score { top: 4rem; left: 1rem; }
+  .arrivee-cap { top: 4rem; }
+}
+
+/* Après l'intro : la page du voyage s'ouvre directement sur le musée, dans un fondu blanc. */
+html.arrive .scene-vol { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.eclair::after { content: ""; position: fixed; inset: 0; z-index: 300; pointer-events: none; background: #fdf6e6; animation: eclair-fin 1500ms var(--ease) forwards; }
+  @keyframes eclair-fin { to { opacity: 0; visibility: hidden; } }
+}
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+  /* Sur téléphone, la bulle descend à gauche de Fernando pour laisser voir le vaisseau. */
+  .arrivee-bulle { left: 1rem; right: 44%; bottom: 2.8rem; }
+  .arrivee-bulle p { font-size: .88rem; padding: .7rem .9rem; border-radius: 16px 16px 4px 16px; }
+  .arrivee-accroche { color: var(--text); }
+}
