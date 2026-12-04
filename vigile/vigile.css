@@ -118,3 +118,31 @@ body[data-verdict] .journal-vigile { display: none; }
 
 /* Charte (DESIGN.md, section 6) : boutons de 44 px de haut minimum */
 body[data-page="vigile"] .btn { min-height: 44px; }
+
+/* =====================================================================
+   Mode fenêtre (?fenetre) : la page est chargée dans la bulle de discussion du site.
+   Seule la discussion reste ; tout tient dans environ 380 × 560 px, seul le journal défile.
+   ===================================================================== */
+html.fenetre, html.fenetre body[data-page="vigile"] { height: 100%; }
+html.fenetre body[data-page="vigile"] { display: flex; flex-direction: column; overflow: hidden; height: 100vh; height: 100dvh; background-attachment: scroll; }
+html.fenetre .skip-link, html.fenetre .site-header, html.fenetre .site-footer { display: none !important; }
+html.fenetre .poste { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0; padding: 0; max-width: none; }
+html.fenetre .radar-zone { flex: none; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: 0 var(--s3); padding: var(--s2) var(--s3); border: 0; border-bottom: 1px solid var(--trait); border-radius: 0; overflow: visible; }
+html.fenetre .radar-zone .eyebrow, html.fenetre .consigne { display: none; }
+html.fenetre .radar { width: 2.4rem; flex: none; box-shadow: none; }
+html.fenetre .radar-zone h1 { font-size: 1.25rem; letter-spacing: .02em; flex: 1 1 auto; }
+html.fenetre .radar-etat { flex: none; font-size: .7rem; }
+html.fenetre .tours { flex-basis: 100%; margin: var(--s1) 0 0; gap: .3rem; }
+html.fenetre .tours li { flex: 1 1 0; width: auto; height: .3rem; }
+html.fenetre .interro { flex: 1 1 auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+html.fenetre .interro-barre { display: none; }
+html.fenetre .journal-vigile { min-height: 0; padding: var(--s3); gap: var(--s2); }
+html.fenetre .bulle-vigile { max-width: 88%; font-size: .95rem; padding: var(--s2) var(--s3); }
+html.fenetre .saisie-vigile { padding: var(--s2) var(--s3); }
+html.fenetre .saisie-vigile textarea { padding: var(--s2) var(--s3); }
+html.fenetre .saisie-actions .btn { padding: .5rem .9rem; font-size: .92rem; }
+html.fenetre .verdict { flex: 1 1 auto; min-height: 0; overflow: auto; margin: var(--s2); padding: var(--s4); }
+html.fenetre .verdict h2 { font-size: 2rem; }
+html.fenetre .verdict-phrase { font-size: 1rem; }
+html.fenetre .verdict .actions .btn { padding: .5rem .9rem; font-size: .92rem; }
+html.fenetre .note-vigile { flex: none; font-size: .72rem; padding: var(--s1) var(--s3) var(--s2); }

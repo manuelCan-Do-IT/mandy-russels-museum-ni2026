@@ -171,6 +171,27 @@ La fin de l'intro (`index.html`, attribut `data-entree`) ouvre maintenant `vesti
 - **Mouvement réduit** : la caméra saute d'un point de vue à l'autre, sans glissement ni balancement.
 - **Pas encore fait** : sons, mémoire entre deux visites, objet « restauré » dans la vitrine après la victoire de Chronos, les autres salles en 3D.
 
+### Deuxième version du vestibule, d'après la maquette d'Emmanuel (4 décembre, 06h30)
+
+Emmanuel a envoyé une maquette (« intègre ça comme ça »). Elle remplace la disposition du premier essai.
+
+- **Décor** : la porte est le centre de l'image. Encadrement de pierre, « 2006 » gravé au-dessus, deux battants vitrés à poignées de laiton qui glissent dans le mur. Derrière : une galerie à arches, la vitrine 2007 avec sa lampe de laiton, et la porte suivante au fond. Le cadran est devant à gauche. Mur du fond sombre, mur de gauche ivoire avec une fenêtre haute, sol dallé, trait rouille de l'entrée jusqu'à la porte suivante.
+- **Interface claire, posée sur le décor** (plus de bandeaux sombres) :
+  - en haut à gauche, l'enseigne « Musée des réussites » (rejoue l'intro) et, dessous, une ligne discrète aile · lieu · année ;
+  - en haut à droite, les onglets « Visite », « Plan », « Journal », « Guide » dans une barre ivoire, l'onglet actif en encre ;
+  - sur les objets, une étiquette ivoire reliée par un fil à une puce rouille carrée ;
+  - à droite, la carte de l'objet regardé : lieu, croix de fermeture, titre en serif (Georgia), une phrase, les commandes, un bouton encre avec flèche ;
+  - en bas à gauche, la bulle de Fernando et « Passer le cadran » ; en bas à droite, « Infos du musée » puis l'icône du Vigile.
+- **Libellés** : « Ouvrir la porte » remplace « Entrer en 2006 ».
+- **Rayons** : 6 px pour les cartes, les boutons et les étiquettes (la maquette est à angles vifs ; Emmanuel n'aime pas les angles pointus : compromis à valider).
+- **Sur téléphone** : onglets sur toute la largeur, bulle de Fernando dessous, étiquettes rangées en bas, carte en tiroir bas.
+
+### Le Vigile en chatbot (4 décembre, 06h30)
+
+- `assets/js/vigile-bulle.js` + `assets/css/vigile-bulle.css` : une icône ronde de discussion, fixe en bas à droite, ouvre une fenêtre de 26 rem × 40 rem. Elle charge `vigile/index.html?fenetre` (mode compact tenu par la session des défis) dans un cadre du même site.
+- Incluse dans `vestibule.html`, `index.html`, `voyage.html`, `salle.html`, `oeuvre.html`. Pour l'ajouter ailleurs : une seule balise `<script>`, le script trouve ses chemins.
+- Couleurs : encre `#0b1a25`, bord et pictogramme ivoire `#fbf3e2`, focus ambre `#ffdc92`. Aucun stockage, aucun envoi.
+
 ## En chantier (peut changer)
 
 - Le vestibule 3D est fait (premier essai). Reste à décliner : les salles du passé, la porte de 2026, la vitrine de 2046, pour remplacer `voyage.html` à défilement.

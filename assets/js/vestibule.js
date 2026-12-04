@@ -1,4 +1,4 @@
-/* Le vestibule : état de la visite, boutons, plan, journal, notice.
+/* Le vestibule : état de la visite, étiquettes, cartes, plan, journal, guide, notice.
    Fonctionne seul. Le décor 3D (vestibule3d.js) lit window.Vestibule et suit les changements.
    Rien n'est enregistré chez le visiteur : tout repart de zéro au rechargement. */
 (function () {
@@ -7,13 +7,14 @@
   if (!racine) return;
 
   var ANNEES = [2006, 2016, 2026, 2036, 2046];
-  var NOMS = { salle: 'Vestibule', cadran: 'Le cadran', vitrine: 'Vitrine 2007', porte: 'La porte' };
+  var NOMS = { salle: 'Vestibule', cadran: 'Le cadran', vitrine: 'Vitrine 2007', porte: 'La porte suivante' };
   var etat = { vue: 'salle', annee: 2046, entre: false, lampe: false, empreinte: false, notice: false };
   var notes = [];
   var ecouteurs = [];
 
   function un(s, o) { return (o || racine).querySelector(s); }
   function tous(s, o) { return Array.prototype.slice.call((o || racine).querySelectorAll(s)); }
+  function viser(e) { if (e) e.focus({ preventScroll: true }); }
 
   var parole = un('.v-guide-texte');
   function dire(texte) { parole.textContent = texte; }
@@ -21,18 +22,21 @@
   function prevenir() { ecouteurs.forEach(function (f) { f(etat); }); }
 
   function rendre() {
+    var aile = etat.entre ? 'Aile du passé prouvé' : 'Entrée du musée';
     racine.dataset.vue = etat.vue;
     racine.dataset.entre = etat.entre ? 'oui' : 'non';
     racine.dataset.lampe = etat.lampe ? 'oui' : 'non';
-    un('.v-aile').textContent = etat.entre ? 'Aile du passé prouvé' : 'Entrée du musée';
+    un('.v-aile').textContent = aile;
+    tous('.v-carte-lieu').forEach(function (p) { p.textContent = aile; });
     un('.v-piece').textContent = NOMS[etat.vue];
     un('.v-annee').textContent = etat.entre ? '2006' : '2046';
-    tous('[data-pour]').forEach(function (g) { g.hidden = g.dataset.pour !== etat.vue; });
+    tous('.v-carte').forEach(function (c) { c.hidden = c.dataset.pour !== etat.vue; });
     tous('.v-repere').forEach(function (b) { b.hidden = etat.vue !== 'salle'; });
     un('.v-annee-choisie').textContent = etat.annee;
-    un('[data-action="entrer"]').textContent = 'Entrer en ' + etat.annee;
-    un('[data-action="passer"]').hidden = etat.entre;
+    tous('[data-action="passer"]').forEach(function (b) { b.hidden = etat.entre; });
     un('[data-action="lampe"]').textContent = etat.lampe ? 'Éteindre la lampe' : 'Allumer la lampe';
+    un('.v-vitrine-texte').textContent = etat.lampe ? 'Sur le feutre, une empreinte : un objet plat, de la taille d\'une main, a tenu ici.'
+      : (etat.empreinte ? 'Lampe éteinte, le feutre redevient uni.' : 'Le feutre a l\'air vide. Un peu de lumière ?');
     un('[data-action="notice"]').hidden = !etat.empreinte;
     un('[data-suite]').hidden = !etat.notice;
     un('[data-retour]').textContent = etat.empreinte ? 'Continuer la visite' : 'Revenir dans la salle';
@@ -45,19 +49,21 @@
   function aller(vue) {
     if (!NOMS[vue]) return;
     if (vue !== 'salle' && vue !== 'cadran' && !etat.entre) {
-      dire(vue === 'porte' ? 'La porte reste fermée tant que le cadran n\'est pas réglé sur 2006.' : 'La salle est encore dans la pénombre. Réglez d\'abord le cadran sur 2006.');
+      dire('La porte vitrée est fermée. C\'est le cadran qui l\'ouvre : choisissez 2006.');
       return;
     }
     var avant = etat.vue;
     etat.vue = vue;
     rendre();
-    if (vue === 'cadran') dire(etat.entre ? 'Le cadran est sur 2006 : le musée est ouvert.' : 'Deux flèches, une année. La visite commence en 2006.');
+    if (vue === 'cadran') dire(etat.entre ? 'Le cadran est sur 2006 : la porte est ouverte.' : 'Deux flèches, une année. La visite commence en 2006.');
     if (vue === 'vitrine') dire(etat.empreinte ? 'L\'empreinte est toujours là. Lisez la notice, ou menez l\'enquête.' : 'Rien sous la vitre ? Essayez la lampe.');
     if (vue === 'porte') dire('Par ici la suite : les cinq salles du passé prouvé.');
-    if (vue === 'salle' && avant !== 'salle' && !etat.entre) dire('Le cadran attend toujours : réglez-le sur 2006.');
-    if (vue === 'salle' && avant !== 'salle' && etat.entre) dire(etat.empreinte ? 'La porte est ouverte : la visite continue par là.' : 'La vitrine du fond attend toujours sa lumière.');
-    var cible = vue === 'salle' ? un('.v-repere[data-va="' + (avant === 'salle' ? 'cadran' : avant) + '"]') : un('.v-actions[data-pour="' + vue + '"] button:not([hidden])');
-    if (cible) cible.focus({ preventScroll: true });
+    if (vue === 'salle' && avant !== 'salle') {
+      dire(!etat.entre ? 'Le cadran attend toujours : choisissez 2006.'
+        : (etat.empreinte ? 'La galerie continue : la porte suivante est au fond.' : 'La vitrine de la galerie attend toujours sa lumière.'));
+    }
+    viser(vue === 'salle' ? un('.v-repere[data-va="' + (avant === 'salle' ? 'cadran' : avant) + '"]')
+      : un('.v-carte[data-pour="' + vue + '"] .v-fleche, .v-carte[data-pour="' + vue + '"] .v-btn:not([hidden])'));
   }
 
   function regler(pas) {
@@ -66,19 +72,23 @@
     rendre();
   }
 
+  function ouvrir(commentaire) {
+    etat.annee = 2006; etat.entre = true; noter(commentaire);
+    aller('salle');
+    viser(un('.v-repere[data-va="vitrine"]'));
+  }
+
   var actions = {
     entrer: function () {
       if (etat.annee !== 2006) { dire('En ' + etat.annee + ', la porte ne bouge pas. La visite commence en 2006 : tournez encore le cadran.'); return; }
-      if (!etat.entre) { etat.entre = true; noter('Cadran réglé sur 2006 : le musée s\'ouvre sur l\'aile du passé prouvé.'); }
-      aller('salle');
-      dire('2006 ! La lumière revient et la porte s\'ouvre. Regardez la vitrine du fond : il y manque quelque chose.');
-      var v = un('.v-repere[data-va="vitrine"]'); if (v) v.focus({ preventScroll: true });
+      if (etat.entre) { aller('salle'); return; }
+      ouvrir('Cadran réglé sur 2006 : la porte s\'ouvre sur l\'aile du passé prouvé.');
+      dire('2006 ! La lumière revient et la porte s\'ouvre. Dans la galerie, une vitrine : il y manque quelque chose.');
     },
     passer: function () {
-      etat.annee = 2006; etat.entre = true; noter('Cadran passé : le musée est ouvert à tous.');
-      aller('salle');
-      dire('Pas de souci, le musée est ouvert à tous. La lumière revient : regardez la vitrine du fond.');
-      var v = un('.v-repere[data-va="vitrine"]'); if (v) v.focus({ preventScroll: true });
+      var fiche = document.querySelector('dialog[open]'); if (fiche) fiche.close();
+      ouvrir('Cadran passé : le musée est ouvert à tous.');
+      dire('Pas de souci, le musée est ouvert à tous. La porte s\'ouvre : regardez la vitrine dans la galerie.');
     },
     lampe: function () {
       etat.lampe = !etat.lampe;
@@ -100,7 +110,10 @@
     if (!b) return;
     var fiche = b.closest('dialog');
     if (b.hasAttribute('data-ferme')) { fiche.close(); return; }
-    if (b.dataset.ouvre) { document.getElementById('v-' + b.dataset.ouvre).showModal(); return; }
+    if (b.dataset.ouvre) {
+      if (b.dataset.ouvre === 'guide') document.getElementById('v-guide-conseil').textContent = parole.textContent;
+      document.getElementById('v-' + b.dataset.ouvre).showModal(); return;
+    }
     if (b.dataset.va) { if (fiche) fiche.close(); aller(b.dataset.va); return; }
     if (b.dataset.annee) { regler(Number(b.dataset.annee)); return; }
     if (b.dataset.action && actions[b.dataset.action]) actions[b.dataset.action]();
@@ -122,7 +135,7 @@
     if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown' && k !== 'Escape') return;
     if (etat.vue === 'salle') {
       var r = tous('.v-repere'), i = r.indexOf(document.activeElement);
-      if (k === 'ArrowLeft' || k === 'ArrowRight') { r[(i + (k === 'ArrowRight' ? 1 : r.length - 1) + (i < 0 && k === 'ArrowLeft' ? 1 : 0)) % r.length].focus({ preventScroll: true }); e.preventDefault(); }
+      if (k === 'ArrowLeft' || k === 'ArrowRight') { viser(r[(i + (k === 'ArrowRight' ? 1 : r.length - 1) + (i < 0 && k === 'ArrowLeft' ? 1 : 0)) % r.length]); e.preventDefault(); }
       else if (k === 'ArrowUp') { (i < 0 ? r[0] : r[i]).click(); e.preventDefault(); }
       return;
     }

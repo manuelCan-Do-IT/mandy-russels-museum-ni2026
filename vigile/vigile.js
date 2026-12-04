@@ -247,6 +247,11 @@
     vigileDit(['Halte. Ici le Vigile de 2046.', 'Les IA n\'entrent pas dans le futur. Six questions, et je saurai ce que tu es.'], poser);
   }
 
+  // Mode fenêtre (bulle de discussion du site) : les liens s'ouvrent dans la page parente.
+  if (document.documentElement.classList.contains('fenetre')) {
+    document.querySelectorAll('.verdict a').forEach(function (a) { a.target = '_top'; });
+  }
+
   $('#rejouer').addEventListener('click', demarrer);
   demarrer();
 })();

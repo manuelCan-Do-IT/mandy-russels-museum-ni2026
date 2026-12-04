@@ -1,0 +1,26 @@
+/* L'icône et la fenêtre du chatbot « Le Vigile » (assets/js/vigile-bulle.js). Autonome : ne dépend d'aucune autre feuille. */
+.vb-bouton { position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 240; display: inline-flex; align-items: center; gap: .5rem; height: 60px; min-width: 60px; padding: 0 15px;
+  font: 600 1rem/1 system-ui, sans-serif; color: #fbf3e2; background: #0b1a25; border: 2px solid #fbf3e2; border-radius: 30px; box-shadow: 0 10px 28px rgb(0 0 0 / 40%); cursor: pointer; }
+.vb-bouton:hover { background: #17364a; }
+.vb-bouton:focus-visible, .vb-fermer:focus-visible { outline: 3px solid #ffdc92; outline-offset: 3px; }
+.vb-bouton svg { flex: none; }
+.vb-point { fill: #0b1a25; }
+.vb-bouton:hover .vb-point { fill: #17364a; }
+.vb-nom { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .2s; }
+.vb-bouton:hover .vb-nom, .vb-bouton:focus-visible .vb-nom, .vb-ouvert .vb-nom { max-width: 8rem; }
+.vb-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.vb-fenetre { position: fixed; right: 1.4rem; bottom: 6rem; z-index: 241; display: flex; flex-direction: column; width: min(26rem, calc(100vw - 1.6rem)); height: min(40rem, calc(100vh - 7.6rem));
+  background: #0b1a25; border: 2px solid #fbf3e2; border-radius: 14px; box-shadow: 0 24px 60px rgb(0 0 0 / 55%); overflow: hidden; }
+.vb-fenetre[hidden] { display: none; }
+.vb-tete { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .5rem .5rem .5rem 1rem; color: #fbf3e2; border-bottom: 1px solid rgb(251 243 226 / 30%); }
+.vb-tete p { margin: 0; display: flex; flex-direction: column; font: 500 .85rem/1.3 system-ui, sans-serif; }
+.vb-tete strong { font-size: 1.05rem; }
+.vb-fermer { width: 44px; height: 44px; font-size: 1.2rem; line-height: 1; color: #fbf3e2; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.vb-fermer:hover { background: rgb(251 243 226 / 15%); }
+.vb-cadre { flex: 1; width: 100%; border: 0; background: #0b1a25; }
+@media (prefers-reduced-motion: reduce) { .vb-nom { transition: none; } }
+@media (max-width: 760px) {
+  .vb-bouton { right: .8rem; bottom: .8rem; height: 56px; min-width: 56px; padding: 0 13px; }
+  .vb-fenetre { right: .8rem; bottom: 4.8rem; height: min(40rem, calc(100vh - 5.8rem)); }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Le vestibule · Musée des réussites de l'Humanité</title>
-  <meta name="description" content="L'entrée du musée en 3D : réglez le cadran sur 2006, allumez la lampe de la vitrine 2007 et trouvez la porte suivante.">
+  <meta name="description" content="L'entrée du musée en 3D : choisissez 2006 sur le cadran pour ouvrir la porte, puis allumez la lampe de la vitrine 2007.">
   <link rel="stylesheet" href="assets/css/vestibule.css">
   <script>
     /* On sort de l'intro (assets/js/arrivee-debut.js) : fondu clair la première fois. */
@@ -24,71 +24,88 @@
     <canvas aria-hidden="true"></canvas>
 
     <header class="v-haut">
-      <div class="v-lieu">
-        <a class="v-musee" href="index.html?rejouer" title="Rejouer l'arrivée">Musée des réussites de l'Humanité</a>
-        <h1><span class="v-aile">Entrée du musée</span> <span class="v-piece">Vestibule</span> <span class="v-annee">2046</span></h1>
+      <div class="v-enseigne">
+        <a class="v-musee" href="index.html?rejouer" title="Rejouer l'arrivée">Musée des réussites</a>
+        <h1 class="v-lieu"><span class="v-aile">Entrée du musée</span> · <span class="v-piece">Vestibule</span> · <span class="v-annee">2046</span></h1>
       </div>
-      <div class="v-outils">
-        <button type="button" class="v-btn petit" data-ouvre="plan">Plan</button>
-        <button type="button" class="v-btn petit" data-ouvre="journal">Journal</button>
-      </div>
+      <nav class="v-onglets" aria-label="Outils de la visite">
+        <button type="button" class="v-onglet" data-va="salle" aria-current="true">Visite</button>
+        <button type="button" class="v-onglet" data-ouvre="plan">Plan</button>
+        <button type="button" class="v-onglet" data-ouvre="journal">Journal</button>
+        <button type="button" class="v-onglet" data-ouvre="guide">Guide</button>
+      </nav>
     </header>
 
     <nav class="v-reperes" aria-label="Objets de la salle">
-      <button type="button" class="v-repere" data-va="cadran"><span class="v-puce" aria-hidden="true"></span>Le cadran</button>
-      <button type="button" class="v-repere" data-va="vitrine"><span class="v-puce" aria-hidden="true"></span>Vitrine 2007 <small class="v-ferme">dans l'ombre</small></button>
-      <button type="button" class="v-repere" data-va="porte"><span class="v-puce" aria-hidden="true"></span>Porte suivante <small class="v-ferme">fermée</small></button>
+      <button type="button" class="v-repere" data-va="cadran"><span class="v-nom">Cadran</span><span class="v-fil" aria-hidden="true"></span><span class="v-puce" aria-hidden="true"></span></button>
+      <button type="button" class="v-repere droite" data-va="vitrine"><span class="v-puce" aria-hidden="true"></span><span class="v-fil" aria-hidden="true"></span><span class="v-nom">Vitrine 2007 <small class="v-ferme">derrière la porte</small></span></button>
+      <button type="button" class="v-repere" data-va="porte"><span class="v-nom">Porte suivante <small class="v-ferme">au fond</small></span><span class="v-fil" aria-hidden="true"></span><span class="v-puce" aria-hidden="true"></span></button>
     </nav>
 
     <div class="v-guide">
       <p class="v-guide-nom">Fernando</p>
-      <p class="v-guide-texte" role="status">Nous voilà posés. Approchez-vous du cadran et réglez-le sur 2006 pour ouvrir le musée.</p>
+      <p class="v-guide-texte" role="status">Nous voilà posés. Approchez-vous du cadran et choisissez 2006 pour ouvrir la porte.</p>
+      <!-- Une énigme ne bloque jamais la visite : on peut toujours passer le cadran. -->
+      <button type="button" class="v-passer" data-action="passer">Passer le cadran</button>
     </div>
 
-    <div class="v-bas">
-      <div class="v-actions" data-pour="cadran" hidden>
-        <div class="v-roue" role="group" aria-label="Année de départ">
-          <button type="button" class="v-btn rond" data-annee="-1" aria-label="Année précédente">‹</button>
-          <output class="v-annee-choisie" aria-live="polite">2046</output>
-          <button type="button" class="v-btn rond" data-annee="1" aria-label="Année suivante">›</button>
-        </div>
-        <button type="button" class="v-btn" data-action="entrer">Entrer en 2046</button>
-        <button type="button" class="v-lien" data-va="salle">Revenir dans la salle</button>
+    <aside class="v-carte" data-pour="cadran" aria-labelledby="v-c-cadran" hidden>
+      <p class="v-carte-lieu">Entrée du musée</p>
+      <button type="button" class="v-fermer" data-va="salle" aria-label="Revenir dans la salle">✕</button>
+      <h2 id="v-c-cadran">Le cadran</h2>
+      <p>Choisissez l'année pour ouvrir la porte.</p>
+      <div class="v-roue" role="group" aria-label="Année de départ">
+        <button type="button" class="v-fleche" data-annee="-1" aria-label="Année précédente">‹</button>
+        <output class="v-annee-choisie" aria-live="polite">2046</output>
+        <button type="button" class="v-fleche" data-annee="1" aria-label="Année suivante">›</button>
       </div>
-      <div class="v-actions" data-pour="vitrine" hidden>
-        <button type="button" class="v-btn" data-action="lampe">Allumer la lampe</button>
-        <button type="button" class="v-btn clair" data-action="notice" hidden>Lire la notice</button>
-        <a class="v-btn clair" href="escape/index.html" data-suite hidden>Enquêter</a>
-        <button type="button" class="v-lien" data-va="salle" data-retour>Revenir dans la salle</button>
-      </div>
-      <div class="v-actions" data-pour="porte" hidden>
-        <button type="button" class="v-btn" data-action="franchir">Franchir la porte</button>
-        <button type="button" class="v-lien" data-va="salle">Revenir dans la salle</button>
-      </div>
-      <p class="v-aide" data-pour="salle">Cliquez ou touchez un objet pour vous en approcher. <span class="v-clavier">Au clavier : flèches gauche et droite pour choisir, flèche haut pour avancer, flèche bas pour revenir.</span></p>
+      <button type="button" class="v-btn" data-action="entrer">Ouvrir la porte <span aria-hidden="true">→</span></button>
+    </aside>
 
-      <!-- Une énigme ne bloque jamais la visite : on peut toujours passer le cadran. -->
-      <button type="button" class="v-lien" data-action="passer">Passer le cadran</button>
-      <button type="button" class="v-lien v-infos-bouton" aria-expanded="false" aria-controls="v-pied">Infos du musée</button>
+    <aside class="v-carte" data-pour="vitrine" aria-labelledby="v-c-vitrine" hidden>
+      <p class="v-carte-lieu">Entrée du musée</p>
+      <button type="button" class="v-fermer" data-va="salle" aria-label="Revenir dans la salle">✕</button>
+      <h2 id="v-c-vitrine">Vitrine 2007</h2>
+      <p class="v-vitrine-texte">Le feutre a l'air vide. Un peu de lumière ?</p>
+      <button type="button" class="v-btn" data-action="lampe">Allumer la lampe</button>
+      <button type="button" class="v-btn clair" data-action="notice" hidden>Lire la notice</button>
+      <a class="v-btn clair" href="escape/index.html" data-suite hidden>Enquêter <span aria-hidden="true">→</span></a>
+      <button type="button" class="v-lien" data-va="salle" data-retour>Revenir dans la salle</button>
+    </aside>
+
+    <aside class="v-carte" data-pour="porte" aria-labelledby="v-c-porte" hidden>
+      <p class="v-carte-lieu">Entrée du musée</p>
+      <button type="button" class="v-fermer" data-va="salle" aria-label="Revenir dans la salle">✕</button>
+      <h2 id="v-c-porte">La porte suivante</h2>
+      <p>Derrière elle, les cinq salles du passé prouvé, de 2006 à 2026.</p>
+      <button type="button" class="v-btn" data-action="franchir">Franchir la porte <span aria-hidden="true">→</span></button>
+      <button type="button" class="v-lien" data-va="salle">Revenir dans la salle</button>
+    </aside>
+
+    <div class="v-coin">
       <nav class="v-pied" id="v-pied" aria-label="Infos du musée">
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
         <a href="mentions-legales.html">Crédits</a>
         <a href="index.html#salles">Toutes les salles</a>
       </nav>
+      <button type="button" class="v-infos-bouton" aria-expanded="false" aria-controls="v-pied">Infos du musée</button>
     </div>
 
     <dialog class="v-fiche" id="v-plan" aria-labelledby="v-plan-titre">
       <h2 id="v-plan-titre">Plan</h2>
       <p><strong>Vous êtes ici :</strong> le vestibule, à l'entrée du musée.</p>
-      <svg class="v-plan-dessin" viewBox="0 0 280 170" role="img" aria-label="Plan du vestibule : le cadran à gauche, la vitrine 2007 au fond, la porte suivante au fond à droite.">
-        <rect x="10" y="20" width="260" height="140" rx="6" fill="#efe2c6" stroke="#0b1a25" stroke-width="3"/>
-        <rect x="208" y="14" width="40" height="12" fill="#efe2c6"/>
-        <path d="M70 118 L150 110 L228 60 L228 16" fill="none" stroke="#b24f31" stroke-width="3"/>
-        <rect x="46" y="96" width="34" height="24" rx="3" fill="#22424f"/><text x="63" y="136" text-anchor="middle">Cadran</text>
-        <rect x="96" y="30" width="44" height="22" rx="3" fill="#22424f"/><text x="118" y="68" text-anchor="middle">Vitrine 2007</text>
-        <text x="228" y="46" text-anchor="middle">Porte</text>
-        <circle cx="140" cy="146" r="6" fill="#b24f31"/><text x="152" y="151">Vous êtes ici</text>
+      <svg class="v-plan-dessin" viewBox="0 0 280 190" role="img" aria-label="Plan du vestibule : le cadran devant à gauche, la porte vitrée au fond, puis la vitrine 2007 et la porte suivante dans la galerie.">
+        <rect x="10" y="80" width="260" height="100" rx="4" fill="#efe2c6" stroke="#0b1a25" stroke-width="3"/>
+        <rect x="120" y="10" width="90" height="73" rx="4" fill="#efe2c6" stroke="#0b1a25" stroke-width="3"/>
+        <rect x="140" y="77" width="40" height="8" fill="#efe2c6"/>
+        <rect x="145" y="6" width="30" height="8" fill="#efe2c6"/>
+        <path d="M30 165 L110 140 L160 120 L160 10" fill="none" stroke="#b24f31" stroke-width="3"/>
+        <rect x="70" y="112" width="34" height="22" rx="3" fill="#24475a"/><text x="60" y="106" text-anchor="middle">Cadran</text>
+        <rect x="180" y="40" width="24" height="16" rx="2" fill="#24475a"/><text x="238" y="52" text-anchor="middle">Vitrine 2007</text>
+        <text x="228" y="100" text-anchor="middle">Porte vitrée</text>
+        <text x="96" y="20" text-anchor="middle">Porte suivante</text>
+        <circle cx="140" cy="165" r="6" fill="#b24f31"/><text x="152" y="170">Vous êtes ici</text>
       </svg>
       <p>Aller directement à :</p>
       <p class="v-rangee">
@@ -109,6 +126,20 @@
       <p><button type="button" class="v-btn" data-ferme>Fermer le journal</button></p>
     </dialog>
 
+    <dialog class="v-fiche" id="v-guide" aria-labelledby="v-guide-titre">
+      <h2 id="v-guide-titre">Guide</h2>
+      <p><strong>Le conseil de Fernando :</strong> <span id="v-guide-conseil"></span></p>
+      <h3>Se déplacer</h3>
+      <ul>
+        <li>Cliquez ou touchez un objet, ou son étiquette, pour vous en approcher.</li>
+        <li>Au clavier : flèches gauche et droite pour choisir un objet, flèche haut pour avancer, flèche bas ou Échap pour revenir.</li>
+        <li>Devant le cadran, les flèches gauche et droite changent l'année.</li>
+      </ul>
+      <h3>Besoin d'aide ?</h3>
+      <p>« Plan » mène directement à chaque objet. Le Vigile, en bas à droite, vous attend pour son interrogatoire : humain ou IA ?</p>
+      <p class="v-rangee"><button type="button" class="v-btn clair" data-action="passer">Passer le cadran</button><button type="button" class="v-btn" data-ferme>Fermer le guide</button></p>
+    </dialog>
+
     <dialog class="v-fiche" id="v-notice" aria-labelledby="v-notice-titre">
       <p class="v-notice-annee">2007 · passé prouvé</p>
       <h2 id="v-notice-titre">Le smartphone tactile grand public</h2>
@@ -122,5 +153,6 @@
   <noscript><p class="v-sans-script">Cette salle a besoin de JavaScript. <a href="index.html#salles">Voir les salles du musée</a>.</p></noscript>
   <script src="assets/js/vestibule.js"></script>
   <script type="module" src="assets/js/vestibule3d.js"></script>
+  <script src="assets/js/vigile-bulle.js"></script>
 </body>
 </html>
