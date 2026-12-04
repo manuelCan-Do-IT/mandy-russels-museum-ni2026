@@ -11,12 +11,14 @@ Site en ligne : https://manuelcan-do-it.github.io/mandy-russels-museum-ni2026/
 
 ```
 index.html               Accueil : frise 2006 — 2026 ┆ 2046, vitrine 2007, salles, guide
+voyage.html              La visite guidée : 3 portes, 2 ailes, passeport à tamponner
 salle.html               Page de salle (une seule page : salle.html?id=numerique…)
 oeuvre.html              Fiche d'œuvre (une seule page : oeuvre.html?id=2021-james-webb…)
 mentions-legales.html    Mentions légales (brouillon à compléter)
 confidentialite.html     Politique de confidentialité (brouillon à compléter)
 assets/css/museum.css    ⭐ La charte commune : couleurs, polices, composants
-assets/js/museum.js      ⭐ Le script commun : menu, pied de page, partage, salles, œuvres, guide
+assets/js/museum.js      ⭐ Le script commun : menu, pied de page, partage, salles, œuvres, guide, passeport
+assets/js/voyage.js      La logique du voyage guidé (l'apparence est dans museum.css)
 assets/fonts/            Police Barlow Condensed (licence libre OFL), hébergée chez nous
 data/oeuvres.json        ⭐ LA source unique des salles et des œuvres
 escape/                  Défi « Cyber Escape Challenge » : la salle secrète
@@ -57,7 +59,7 @@ Les couleurs et les polices sont des variables CSS (`var(--accent)`, `var(--pane
 
 | Défi | Où | Statut |
 |---|---|---|
-| Sujet national : le musée | racine + `data/` | Accueil, 6 salles, fiches d'œuvre |
+| Sujet national : le musée | racine + `data/` | Accueil, voyage guidé, 8 salles en 2 ailes (passé prouvé, futur rapporté), fiches d'œuvre |
 | Cyber Escape Challenge | `escape/` | Jouable (3 épreuves), relié à la vitrine de l'accueil |
 | Conforme by design | `mentions-legales.html`, `confidentialite.html` | Brouillons à compléter, mesure d'audience à faire |
 | Copilote Responsable | `index.html` (fenêtre « Guide ») | Guide sans IA en place (= mode dégradé), IA à brancher |
@@ -87,7 +89,7 @@ puis ouvrir http://localhost:8000
 ## Ajouter une œuvre
 
 Ouvrir `data/oeuvres.json`, copier un bloc d'œuvre, changer l'`id` (unique, ex. `2019-trou-noir`) et remplir les champs.
-`fiction: true` pour les inventions imaginées après 2026. Ne pas supprimer ni renommer `2007-smartphone` : l'escape game en dépend.
+`fiction: true` pour les inventions imaginées après 2026 : elles vont dans une salle dont l'aile est `futur`. Ne pas supprimer ni renommer `2007-smartphone` : l'escape game en dépend.
 
 ## Travailler à plusieurs
 

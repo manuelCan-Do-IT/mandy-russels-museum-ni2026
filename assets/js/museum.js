@@ -19,6 +19,7 @@
   var CHRONOS_KEY = 'chronos-progression-v1';   // même clé que escape/escape.js
   var OEUVRE_VOLEE = '2007-smartphone';
   var NB_ENIGMES = 3;
+  var VOYAGE_KEY = 'voyage-v1';                 // passeport du voyage guidé (voyage.html)
 
   // ---------- Outils ----------
   function esc(s) {
@@ -40,6 +41,34 @@
     } catch (e) { return false; }
   }
 
+  // ---------- Passeport du voyage ----------
+  // Enregistré dans le navigateur, et seulement si le visiteur a pris son passeport (voyage.html).
+  function lireVoyage() {
+    try {
+      var v = JSON.parse(localStorage.getItem(VOYAGE_KEY));
+      if (v && typeof v === 'object') {
+        return {
+          actif: !!v.actif,
+          tampons: (v.tampons && typeof v.tampons === 'object') ? v.tampons : {},
+          portes: (v.portes && typeof v.portes === 'object') ? v.portes : {},
+          reussite: typeof v.reussite === 'string' ? v.reussite.slice(0, 80) : ''
+        };
+      }
+    } catch (e) { /* stockage indisponible : on repart d'un passeport vide */ }
+    return { actif: false, tampons: {}, portes: {}, reussite: '' };
+  }
+  function ecrireVoyage(v) {
+    try { localStorage.setItem(VOYAGE_KEY, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
+  function effacerVoyage() { try { localStorage.removeItem(VOYAGE_KEY); } catch (e) { /* rien à effacer */ } }
+  /** Pose le tampon d'une salle. Sans passeport, ne fait rien. Renvoie true si le tampon est nouveau. */
+  function tamponner(idSalle) {
+    var v = lireVoyage();
+    if (!v.actif || v.tampons[idSalle]) return false;
+    v.tampons[idSalle] = true;
+    return ecrireVoyage(v);
+  }
+
   var donnees;
   function charger() {
     if (!donnees) {
@@ -57,6 +86,25 @@
   }
   function lienOeuvre(o) { return ROOT + 'oeuvre.html?id=' + encodeURIComponent(o.id); }
   function lienSalle(s) { return ROOT + 'salle.html?id=' + encodeURIComponent(s.id); }
+  /** Les salles d'une aile : 'passe' (2006-2026, réel) ou 'futur' (2026-2046, rapporté). */
+  function sallesAile(data, aile) {
+    return data.salles.filter(function (s) { return (s.aile || 'passe') === aile; });
+  }
+  function numeroSalle(data, s) { return String(data.salles.indexOf(s) + 1).padStart(2, '0'); }
+  /** Sommaire de salles. Avec un passeport actif, affiche l'état du tampon à la place du nombre d'œuvres. */
+  function listeSallesHTML(data, salles, voyage) {
+    return '<ol class="index-salles">' + salles.map(function (s) {
+      var n = oeuvresDe(data, s.id).length;
+      var pose = voyage && voyage.actif && voyage.tampons[s.id];
+      var etat = voyage && voyage.actif
+        ? '<span class="compte tampon-etat' + (pose ? ' pose' : '') + '">' + (pose ? 'Tampon obtenu' : 'Tampon à obtenir') + '</span>'
+        : '<span class="compte">' + pluriel(n, 'œuvre') + '</span>';
+      return '<li data-room="' + esc(s.id) + '"><a href="' + lienSalle(s) + '">' +
+        '<span class="num" aria-hidden="true">' + numeroSalle(data, s) + '</span>' +
+        '<span><span class="nom">' + esc(s.nom) + '</span><span class="desc">' + esc(s.description) + '</span></span>' +
+        etat + '</a></li>';
+    }).join('') + '</ol>';
+  }
 
   function mention(o) {
     if (o.id === OEUVRE_VOLEE && !chronosResolu()) return '<span class="mention manquante">Œuvre manquante</span>';
@@ -88,11 +136,13 @@
   // ---------- En-tête et pied de page communs ----------
   function miseEnPage() {
     var courant = PAGE === 'escape' ? ' aria-current="page"' : '';
+    var courantVoyage = PAGE === 'voyage' ? ' aria-current="page"' : '';
     var entete =
       '<a class="skip-link" href="#contenu">Aller au contenu</a>' +
       '<header class="site-header"><div class="wrap">' +
       '<a class="marque" href="' + ROOT + 'index.html">Musée des réussites de l\'Humanité <span>2006 — 2046</span></a>' +
       '<nav class="site-nav" aria-label="Navigation principale"><ul>' +
+      '<li><a href="' + ROOT + 'voyage.html"' + courantVoyage + '>Voyage</a></li>' +
       '<li><a href="' + ROOT + 'index.html#salles">Salles</a></li>' +
       '<li><a href="' + ROOT + 'index.html#frise">Frise</a></li>' +
       '<li><a href="' + ROOT + 'index.html#guide">Guide</a></li>' +
@@ -153,16 +203,18 @@
     bloc.innerHTML = vitrineHTML(resolu, nom, false) + '<div class="vitrine-texte">' + texte + '</div>';
   }
 
+  function sallesAccueil(data) {
+    var v = lireVoyage();
+    $('#index-salles').innerHTML =
+      '<h3 class="aile-titre">Aile du passé prouvé <span>2006 — 2026 · archives documentées</span></h3>' +
+      listeSallesHTML(data, sallesAile(data, 'passe'), v) +
+      '<h3 class="aile-titre">Aile du futur rapporté <span>2026 — 2046 · ce que nous avons vu là-bas</span></h3>' +
+      listeSallesHTML(data, sallesAile(data, 'futur'), v);
+  }
+
   function accueil(data) {
     vitrineAccueil(data);
-
-    $('#index-salles').innerHTML = data.salles.map(function (s, i) {
-      var n = oeuvresDe(data, s.id).length;
-      return '<li data-room="' + esc(s.id) + '"><a href="' + lienSalle(s) + '">' +
-        '<span class="num" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span><span class="nom">' + esc(s.nom) + '</span><span class="desc">' + esc(s.description) + '</span></span>' +
-        '<span class="compte">' + pluriel(n, 'œuvre') + '</span></a></li>';
-    }).join('');
+    sallesAccueil(data);
 
     var tri = data.oeuvres.slice().sort(function (a, b) { return a.annee - b.annee; });
     var pliPose = false;
@@ -266,23 +318,31 @@
     var cible = $('#contenu');
     var s = salleDe(data, param('id'));
     if (!s) { erreur(cible, 'Cette salle n\'existe pas dans le musée.'); return; }
-    var idx = data.salles.indexOf(s);
-    var suivante = data.salles[(idx + 1) % data.salles.length];
+    var futur = s.aile === 'futur';
+    var aile = sallesAile(data, futur ? 'futur' : 'passe');
+    var suivante = aile[(aile.indexOf(s) + 1) % aile.length];
+    var num = numeroSalle(data, s);
     var liste = oeuvresDe(data, s.id);
+    // L'aile du futur a sa propre ambiance.
+    if (futur) document.body.setAttribute('data-theme', 'futur'); else document.body.removeAttribute('data-theme');
+    var nouveauTampon = tamponner(s.id);
+    var voyage = lireVoyage();
     document.title = s.nom + ' · Musée des réussites de l\'Humanité';
     cible.setAttribute('data-room', s.id);
     cible.innerHTML =
       '<nav class="ariane wrap" aria-label="Fil d\'Ariane"><ol><li><a href="index.html">Accueil</a></li>' +
       '<li><a href="index.html#salles">Salles</a></li><li aria-current="page">' + esc(s.nom) + '</li></ol></nav>' +
       '<div class="wrap">' +
-      '<header class="bandeau"><div><p class="eyebrow">Salle ' + String(idx + 1).padStart(2, '0') + ' · ' + pluriel(liste.length, 'œuvre') + '</p>' +
+      '<header class="bandeau"><div><p class="eyebrow">' + (futur ? 'Aile du futur rapporté' : 'Aile du passé prouvé') + ' · Salle ' + num + ' · ' + pluriel(liste.length, 'œuvre') + '</p>' +
       '<h1>' + esc(s.nom) + '</h1><p class="intro">' + esc(s.description) + '</p></div>' +
-      '<div class="motif" aria-hidden="true"><span class="millesime">' + String(idx + 1).padStart(2, '0') + '</span></div></header>' +
+      '<div class="motif" aria-hidden="true"><span class="millesime">' + num + '</span></div></header>' +
+      (nouveauTampon ? '<p class="tampon-avis" role="status">Tampon ajouté à votre passeport : ' + esc(s.nom) + '. <a href="voyage.html">Voir mon passeport</a></p>' : '') +
       (liste.length
         ? '<ol class="chrono">' + liste.map(function (o) { return entreeChrono(o, data, false); }).join('') + '</ol>'
         : '<p class="intro" style="padding-top:var(--s6)">Cette salle est en cours d\'accrochage. Revenez bientôt.</p>') +
       '<p class="suite"><a href="index.html#salles">← Toutes les salles</a>' +
-      '<a href="' + lienSalle(suivante) + '">Salle suivante : ' + esc(suivante.nom) + ' →</a></p>' +
+      '<a href="voyage.html">' + (voyage.actif ? 'Reprendre le voyage' : 'Faire le voyage guidé') + '</a>' +
+      (suivante !== s ? '<a href="' + lienSalle(suivante) + '">Salle suivante : ' + esc(suivante.nom) + ' →</a>' : '') + '</p>' +
       '</div>';
   }
 
@@ -297,6 +357,7 @@
     var manquante = o.id === OEUVRE_VOLEE && !chronosResolu();
     document.title = o.titre + ' (' + o.annee + ') · Musée des réussites de l\'Humanité';
     cible.setAttribute('data-room', o.salle);
+    if (s && s.aile === 'futur') document.body.setAttribute('data-theme', 'futur'); else document.body.removeAttribute('data-theme');
 
     var corps =
       (o.image
@@ -339,16 +400,25 @@
       // Retour arrière du navigateur : on relit la progression de l'enquête.
       window.addEventListener('pageshow', function (ev) {
         if (!ev.persisted) return;
-        if (PAGE === 'accueil') vitrineAccueil(data); else rendus[PAGE](data);
+        if (PAGE === 'accueil') { vitrineAccueil(data); sallesAccueil(data); } else rendus[PAGE](data);
       });
     }).catch(function () {
       var c = $('#contenu');
       if (c && PAGE !== 'accueil') erreur(c, 'Impossible de charger le catalogue du musée.');
       var i = $('#index-salles');
-      if (i) i.innerHTML = '<li class="petit">Impossible de charger le catalogue. Ouvrez le site avec un serveur web (voir README).</li>';
+      if (i) i.innerHTML = '<p class="petit">Impossible de charger le catalogue. Ouvrez le site avec un serveur web (voir README).</p>';
     });
   }
 
   // Outils réutilisables par les autres scripts (escape, copilote, vigile…)
-  window.Musee = { ROOT: ROOT, esc: esc, charger: charger, chronosResolu: chronosResolu, vitrineHTML: vitrineHTML };
+  window.Musee = {
+    ROOT: ROOT, esc: esc, charger: charger, chronosResolu: chronosResolu, vitrineHTML: vitrineHTML,
+    salleDe: salleDe, oeuvresDe: oeuvresDe, sallesAile: sallesAile, listeSallesHTML: listeSallesHTML,
+    voyage: { lire: lireVoyage, ecrire: ecrireVoyage, effacer: effacerVoyage, tamponner: tamponner }
+  };
+
+  // Petit mot pour les curieux qui ouvrent la console.
+  if (window.console && console.info) {
+    console.info('%cBienvenue, voyageur. Le musée a des secrets : tous ne sont pas dans les vitrines.', 'font: 600 14px system-ui; color: #22458a');
+  }
 })();

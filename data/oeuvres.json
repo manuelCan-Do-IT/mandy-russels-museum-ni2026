@@ -1,12 +1,14 @@
 {
-  "_info": "Fichier unique des œuvres du musée. Le site, le copilote, le MCP et l'escape game lisent tous ce fichier. Pour ajouter une œuvre : copier un bloc, changer l'id (unique), remplir les champs. fiction=true pour les inventions imaginées (2026-2046).",
+  "_info": "Fichier unique des œuvres du musée. Le site, le copilote, le MCP et l'escape game lisent tous ce fichier. Pour ajouter une œuvre : copier un bloc, changer l'id (unique), remplir les champs. fiction=true pour les inventions imaginées (2026-2046). Chaque salle a une aile : passe (2006-2026, réel) ou futur (2026-2046, rapporté).",
   "salles": [
-    {"id":"numerique","nom":"Les révolutions numériques","icone":"💻","description":"Smartphones, intelligence artificielle, réalité virtuelle, robots : les machines qui ont changé nos vies."},
-    {"id":"sante","nom":"Santé et médecine du futur","icone":"🧬","description":"Les découvertes qui soignent, réparent et prolongent la vie."},
-    {"id":"planete","nom":"Écologie et planète","icone":"🌍","description":"Énergies, villes, agriculture : ce que l'humanité a réussi pour protéger son seul foyer."},
-    {"id":"exploration","nom":"Transport et exploration","icone":"🚀","description":"Des véhicules autonomes aux confins de l'Univers : aller plus loin, autrement."},
-    {"id":"insolite","nom":"Les inventions insolites","icone":"🎩","description":"Prototypes improbables, hasards heureux et objets surprenants qui ont changé le quotidien."},
-    {"id":"labo-2046","nom":"Le laboratoire de 2046","icone":"🧪","description":"Notre salle spéciale : les réussites que nous avons vues lors de notre voyage en 2046."}
+    {"id":"numerique","aile":"passe","nom":"Les révolutions numériques","icone":"💻","description":"Smartphones, intelligence artificielle, réalité virtuelle, robots : les machines qui ont changé nos vies."},
+    {"id":"sante","aile":"passe","nom":"Santé et médecine du futur","icone":"🧬","description":"Les découvertes qui soignent, réparent et prolongent la vie."},
+    {"id":"planete","aile":"passe","nom":"Écologie et planète","icone":"🌍","description":"Énergies, villes, agriculture : ce que l'humanité a réussi pour protéger son seul foyer."},
+    {"id":"exploration","aile":"passe","nom":"Transport et exploration","icone":"🚀","description":"Des véhicules autonomes aux confins de l'Univers : aller plus loin, autrement."},
+    {"id":"insolite","aile":"passe","nom":"Les inventions insolites","icone":"🎩","description":"Prototypes improbables, hasards heureux et objets surprenants qui ont changé le quotidien."},
+    {"id":"terre-reparee","aile":"futur","nom":"La Terre réparée","icone":"🌱","description":"Ce que nous avons vu là-bas : des maladies qui reculent et des océans qui se nettoient."},
+    {"id":"au-dela","aile":"futur","nom":"Au-delà de l'horizon","icone":"🪐","description":"Ce que nous avons vu là-bas : voyager sans abîmer la planète, et marcher sur un autre monde."},
+    {"id":"labo-2046","aile":"futur","nom":"Le laboratoire de 2046","icone":"🧪","description":"Notre salle spéciale : les réussites que nous avons vues lors de notre voyage en 2046."}
   ],
   "oeuvres": [
     {
@@ -230,6 +232,70 @@
       "tags": [
         "langues",
         "inclusion",
+        "fiction"
+      ]
+    },
+    {
+      "id": "2029-avion-hydrogene",
+      "titre": "Le premier vol long-courrier à hydrogène",
+      "annee": 2029,
+      "salle": "au-dela",
+      "resume": "(Fiction) Un avion de ligne traverse l'Atlantique sans kérosène.",
+      "description": "Œuvre rapportée de notre voyage : en 2029, un avion de ligne relie Paris à Montréal avec de l'hydrogène produit grâce au soleil. Son moteur ne rejette pas de CO2. Le billet du premier passager est exposé ici.",
+      "fiction": true,
+      "image": null,
+      "credit_image": null,
+      "tags": [
+        "avion",
+        "hydrogène",
+        "fiction"
+      ]
+    },
+    {
+      "id": "2031-vaccin-grippe-universel",
+      "titre": "Le vaccin universel contre la grippe",
+      "annee": 2031,
+      "salle": "terre-reparee",
+      "resume": "(Fiction) Une seule injection protège contre toutes les grippes.",
+      "description": "Œuvre rapportée de notre voyage : en 2031, un vaccin héritier de l'ARN messager de 2020 protège pendant dix ans contre toutes les souches de grippe. Les campagnes d'hiver disparaissent des calendriers.",
+      "fiction": true,
+      "image": null,
+      "credit_image": null,
+      "tags": [
+        "vaccin",
+        "santé",
+        "fiction"
+      ]
+    },
+    {
+      "id": "2037-premiers-pas-mars",
+      "titre": "Les premiers pas sur Mars",
+      "annee": 2037,
+      "salle": "au-dela",
+      "resume": "(Fiction) Un équipage international se pose sur Mars.",
+      "description": "Œuvre rapportée de notre voyage : en 2037, six astronautes venus de quatre continents posent le pied sur Mars. Leur première phrase est diffusée en direct dans douze langues.",
+      "fiction": true,
+      "image": null,
+      "credit_image": null,
+      "tags": [
+        "Mars",
+        "espace",
+        "fiction"
+      ]
+    },
+    {
+      "id": "2039-ocean-sans-plastique",
+      "titre": "Le dernier continent de plastique",
+      "annee": 2039,
+      "salle": "terre-reparee",
+      "resume": "(Fiction) Le grand amas de déchets du Pacifique est déclaré nettoyé.",
+      "description": "Œuvre rapportée de notre voyage : en 2039, des barges filtrantes et des enzymes héritières de la bactérie de 2016 achèvent le nettoyage du grand amas de déchets du Pacifique nord. Le dernier filet remonté est exposé ici.",
+      "fiction": true,
+      "image": null,
+      "credit_image": null,
+      "tags": [
+        "océan",
+        "plastique",
         "fiction"
       ]
     }

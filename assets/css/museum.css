@@ -279,3 +279,122 @@ dialog.fenetre[open] { display: flex; flex-direction: column; }
   .chrono .entree { grid-template-columns: 4.5rem minmax(0, 1fr); }
   .chrono .an { font-size: 1.8rem; }
 }
+
+/* =====================================================================
+   LE VOYAGE : deux ailes, trois portes, un passeport
+   Tout l'habillage du voyage est ici. La logique est dans assets/js/voyage.js.
+   ===================================================================== */
+
+/* Salles ajoutées côté futur (couleurs sur fond clair, pour l'accueil) */
+[data-room="terre-reparee"] { --accent: #27624a; }
+[data-room="au-dela"]       { --accent: #3d4a9c; }
+
+/* Ambiance « futur » : l'aile 2026 — 2046. Bleu nuit, à poser sur <body> ou sur un bloc. */
+[data-theme="futur"] {
+  color-scheme: dark;
+  --bg: #0d1838;
+  --panel: #152352;
+  --text: #eef3ff;
+  --muted: #b6c3e6;
+  --line: #7f93c9;
+  --accent: #8fc2ff;
+  --on-accent: #0d1838;
+  --alert: #ffb0a0;
+  --shadow: 0 2px 0 rgb(0 0 0 / 40%);
+  --motif: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+[data-theme="futur"] [data-room="terre-reparee"] { --accent: #86e3b8; }
+[data-theme="futur"] [data-room="au-dela"]       { --accent: #8fd6ff; }
+[data-theme="futur"] [data-room="labo-2046"]     { --accent: #cdb4ff; }
+[data-theme="futur"] [data-room] { --motif: color-mix(in srgb, var(--accent) 32%, transparent); }
+[data-room="terre-reparee"] .motif { background-image: repeating-radial-gradient(circle at 12% 88%, transparent 0 14px, var(--motif) 14px 15px); }
+[data-room="au-dela"] .motif { background-image: radial-gradient(var(--motif) 1.5px, transparent 2px), radial-gradient(var(--motif) 1px, transparent 1.5px); background-size: 34px 34px, 21px 21px; background-position: 0 0, 9px 13px; }
+
+/* Ciel étoilé : deux semis de points et une lueur. Aucune image. */
+body[data-theme="futur"], .zone-futur {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 85%) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgb(143 194 255 / 70%) 0 1px, transparent 1.6px),
+    radial-gradient(ellipse at 50% 0, rgb(63 110 220 / 38%), transparent 62%);
+  background-size: 190px 170px, 130px 210px, 100% 56rem;
+  background-position: 20px 30px, 90px 120px, 50% 0;
+  background-repeat: repeat, repeat, no-repeat;
+}
+.zone-futur { color: var(--text); margin-top: var(--section); padding-bottom: var(--section); border-top: .4rem solid var(--accent); }
+
+/* Étapes et portes */
+.etape { padding-block: var(--section) 0; }
+.etape > h1 { max-width: 16ch; }
+.etape > h2, .porte h2 { margin-bottom: var(--s4); }
+.note { margin-top: var(--s4); }
+.porte { border: 2px solid var(--text); border-radius: var(--radius); background: var(--panel); padding: var(--s5) var(--s6); box-shadow: 0 .5rem 0 color-mix(in srgb, var(--text) 14%, transparent); }
+.porte > p { max-width: var(--measure); }
+.porte-etat { font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.porte-message { min-height: 1.5em; margin: var(--s4) 0 0; font-weight: 600; color: var(--alert); }
+.actions { align-items: center; }
+
+/* Porte 1 : le cadran */
+.cadran label { font-weight: 600; display: block; }
+.cadran output { display: block; color: var(--accent); margin-block: var(--s2); }
+.cadran-ligne { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); align-items: center; max-width: 36rem; }
+.cadran input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 2.75rem; }
+
+/* Porte 2 : les trois questions */
+.quiz fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: var(--s4) 0; }
+.quiz legend { font-weight: 600; padding: 0; float: left; width: 100%; margin-bottom: var(--s2); }
+.quiz label { display: inline-flex; align-items: center; gap: var(--s2); margin-right: var(--s5); padding-block: var(--s2); cursor: pointer; clear: left; }
+.quiz input[type="radio"] { accent-color: var(--accent); width: 1.15rem; height: 1.15rem; }
+
+/* Porte 3 : la dernière vitrine */
+.vitrine.derniere { max-width: 26rem; margin-block: var(--s5); }
+.vitrine.derniere .carte { min-height: 10rem; display: grid; place-content: center; text-align: center; padding: var(--s5); border-radius: var(--tray-radius); border: 2px dashed var(--line); }
+.vitrine.derniere[data-etat="remplie"] .carte { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.vitrine.derniere .carte p { margin: 0; }
+.reussite { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.15; overflow-wrap: anywhere; }
+.saisie-reussite label { display: block; font-weight: 600; margin-bottom: var(--s2); }
+.saisie-reussite .champ { width: 100%; max-width: 36rem; }
+
+/* Le compagnon (mascotte provisoire) et sa bulle */
+.compagnon { display: flex; align-items: flex-end; gap: var(--s4); margin-block: var(--s5); }
+.mascotte { flex: none; width: 3.5rem; color: var(--accent); }
+.mascotte .oeil { fill: var(--bg); }
+.parole { margin: 0; max-width: 46ch; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--tray-radius) var(--tray-radius) var(--tray-radius) 0; background: var(--panel); }
+
+/* Les ailes sur l'accueil, l'état des tampons dans les sommaires */
+.aile-titre { font-family: var(--display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; margin: var(--s6) 0 var(--s3); }
+.aile-titre:first-child { margin-top: 0; }
+.aile-titre span { display: inline-block; font-family: var(--mono); font-weight: 400; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: var(--s2); }
+.tampon-etat.pose { color: var(--accent); font-weight: 600; }
+.tampon-avis { border-left: .4rem solid var(--accent); background: var(--panel); padding: var(--s3) var(--s4); margin: var(--s5) 0 0; max-width: var(--measure); }
+.quete { margin-top: var(--s5); padding: var(--s4) var(--s5); border: 1px dashed var(--line); border-left: .4rem solid var(--alert); max-width: var(--measure); }
+.quete h3 { margin-bottom: var(--s2); }
+
+/* Le passeport : tampons et bilan */
+.tampons { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--s4); list-style: none; margin: var(--s5) 0; padding: 0; }
+.tampon { aspect-ratio: 1; display: grid; place-content: center; gap: var(--s1); text-align: center; padding: var(--s4); border-radius: 50%; border: 2px dashed var(--line); color: var(--muted); font-size: .8rem; line-height: 1.2; }
+.tampon .num { font-family: var(--display); font-weight: 600; font-size: 2rem; line-height: 1; }
+.tampon[data-etat="pose"] { border: 4px double var(--accent); color: var(--accent); transform: rotate(-6deg); }
+.tampon[data-etat="pose"]:nth-child(even) { transform: rotate(5deg); }
+.bilan { list-style: none; margin: 0 0 var(--s5); padding: 0; max-width: var(--measure); }
+.bilan li { padding-block: var(--s2); border-top: 1px solid var(--line); }
+.suite-voyage { margin-top: var(--section); padding-top: var(--s5); border-top: 1px solid var(--line); color: var(--muted); }
+.suite-voyage h2 { font-family: var(--mono); font-weight: 400; font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; margin-bottom: var(--s3); }
+.suite-voyage ol { margin: 0; padding-left: 1.4rem; }
+
+/* La bascule de 2026 : le futur s'ouvre depuis la porte. Coupée si le visiteur préfère moins de mouvement. */
+@media (prefers-reduced-motion: no-preference) {
+  .zone-futur.vient-de-s-ouvrir { animation: bascule 1200ms var(--ease) both; }
+  @keyframes bascule { from { clip-path: circle(0% at 50% 0); } to { clip-path: circle(150% at 50% 0); } }
+  .zone-futur { animation: derive 90s linear infinite; }
+  .zone-futur.vient-de-s-ouvrir { animation: bascule 1200ms var(--ease) both, derive 90s linear infinite; }
+  @keyframes derive { to { background-position: 210px 200px, 220px 330px, 50% 0; } }
+  .tampon[data-etat="pose"] { transition: transform var(--reveal) var(--ease); }
+}
+
+@media (max-width: 40rem) {
+  .porte { padding: var(--s4); }
+  .tampons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compagnon { align-items: flex-start; }
+  .mascotte { width: 2.75rem; }
+}
