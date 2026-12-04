@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Vigile de 2046 · Humain ou IA ? · Musée des réussites de l'Humanité</title>
+  <meta name="description" content="Le Vigile de 2046 garde la porte du futur. Six questions, un chronomètre, un piège : il décide si vous êtes un humain ou une IA.">
+  <link rel="stylesheet" href="../assets/css/museum.css">
+  <link rel="stylesheet" href="vigile.css">
+</head>
+<body data-page="vigile">
+
+  <main id="contenu" class="poste">
+    <aside class="radar-zone" aria-label="État du Vigile">
+      <p class="eyebrow">Porte de 2026 · Contrôle d'identité</p>
+      <h1>Le <span>Vigile</span> de 2046</h1>
+      <div class="radar" aria-hidden="true">
+        <div class="radar-balayage"></div>
+        <div class="radar-oeil"></div>
+      </div>
+      <p class="radar-etat" id="radar-etat">Analyse en cours</p>
+      <ol class="tours" id="tours" aria-label="Avancement de l'interrogatoire"></ol>
+      <p class="petit consigne">Répondez comme vous parlez. Il chronomètre tout.</p>
+    </aside>
+
+    <section class="interro" aria-labelledby="titre-interro">
+      <p class="interro-barre"><span id="titre-interro">Interrogatoire · humain ou IA ?</span><span id="tour-meta" class="interro-tour" aria-live="polite"></span></p>
+
+      <div class="journal-vigile" id="journal" role="log" aria-live="polite" aria-label="Conversation avec le Vigile" tabindex="0"></div>
+
+      <form class="saisie-vigile" id="saisie" autocomplete="off">
+        <label class="sr-only" for="reponse">Votre réponse au Vigile</label>
+        <textarea id="reponse" rows="2" maxlength="400" placeholder="Tape ta réponse…" required></textarea>
+        <div class="saisie-actions">
+          <button class="btn" type="submit" id="envoyer">Envoyer</button>
+          <button class="btn ghost" type="button" id="quitter">Quitter l'interrogatoire</button>
+        </div>
+      </form>
+
+      <section class="verdict" id="verdict" hidden tabindex="-1" aria-labelledby="verdict-titre">
+        <p class="eyebrow">Verdict du Vigile</p>
+        <h2 id="verdict-titre"></h2>
+        <p class="verdict-phrase" id="verdict-phrase"></p>
+        <h3>Ce qui a guidé ma décision</h3>
+        <ul class="verdict-indices" id="verdict-indices"></ul>
+        <p class="petit verdict-limite">Mes limites : je juge le style et la vitesse, pas la pensée. Un humain très appliqué peut passer pour une IA, et une IA à qui l'on demande d'écrire « comme un ado » peut me tromper.</p>
+        <div class="actions">
+          <button class="btn" type="button" id="rejouer">Repasser le contrôle</button>
+          <a class="btn ghost" href="../voyage.html">Reprendre le voyage</a>
+        </div>
+      </section>
+
+      <p class="petit note-vigile">Vos réponses restent dans votre navigateur : rien n'est envoyé ni enregistré. Moteur à règles, sans IA, imaginé par Kylian.</p>
+    </section>
+  </main>
+
+  <script src="../assets/js/museum.js" data-root="../"></script>
+  <script src="vigile.js"></script>
+</body>
+</html>

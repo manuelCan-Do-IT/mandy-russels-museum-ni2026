@@ -10,7 +10,7 @@
 </head>
 <body data-page="escape" data-theme="archives">
 
-  <main id="contenu" class="wrap">
+  <main id="contenu" class="console">
     <!-- ======================================================================
          NOTE TECHNICIEN (à supprimer avant l'ouverture du musée en 2046 !)
          Le code de secours de la porte des archives n'est plus écrit ici.
@@ -18,9 +18,9 @@
          lisent en premier, à la racine du site. Personne ne va regarder là...
          ====================================================================== -->
 
-    <section class="incident" aria-labelledby="titre-mission">
+    <aside class="dossier incident" aria-labelledby="titre-mission">
       <p class="eyebrow">Réserves du musée · Cyber Escape Challenge</p>
-      <h1 id="titre-mission">Dossier Chronos</h1>
+      <h1 id="titre-mission">Dossier <span>Chronos</span></h1>
 
       <dl class="fiche-incident">
         <div><dt>Œuvre concernée</dt><dd>Le smartphone tactile grand public</dd></div>
@@ -45,34 +45,38 @@
           <li data-step="1"><span class="nom">Plaque</span> <span class="etat"></span></li>
           <li data-step="2"><span class="nom">Journal</span> <span class="etat"></span></li>
         </ol>
-        <p class="timer">Temps : <span id="timer">00:00</span> · Indices : <span id="hints-count">0</span></p>
+        <p class="timer">Temps <span id="timer">00:00</span> · Indices <span id="hints-count">0</span></p>
       </div>
-    </section>
+    </aside>
 
-    <!-- L'épreuve en cours est affichée ici par escape.js -->
-    <section id="stage"></section>
+    <div class="ecran">
+      <p class="ecran-barre" aria-hidden="true"><span>Terminal des archives · niveau −1</span><span class="rec">Liaison 2046</span></p>
 
-    <section id="victory" class="victory" hidden aria-labelledby="titre-victoire" tabindex="-1">
-      <figure class="vitrine" id="vitrine-victoire" data-etat="restauree">
-        <div class="empreinte" aria-hidden="true"></div>
-        <figcaption>2007 · Les révolutions numériques · Œuvre restaurée</figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">Enquête close</p>
-        <h2 id="titre-victoire">L'œuvre a retrouvé sa vitrine</h2>
-        <p>Grâce à vous, <strong>« Le smartphone tactile grand public — 2007 »</strong> est revenu dans la salle « Les révolutions numériques ».
-          L'adresse de ROLLBACK a été transmise à la cyber-police de 2046.</p>
-        <p class="flag">Drapeau de mission : <code id="flag"></code></p>
-        <p id="score" class="petit"></p>
-        <div class="actions">
-          <a class="btn" href="../index.html">Revoir l'œuvre au musée</a>
-          <button class="btn ghost" type="button" id="restart">Rejouer l'enquête</button>
+      <!-- L'épreuve en cours est affichée ici par escape.js -->
+      <section id="stage"></section>
+
+      <section id="victory" class="victory" hidden aria-labelledby="titre-victoire" tabindex="-1">
+        <figure class="vitrine" id="vitrine-victoire" data-etat="restauree">
+          <div class="empreinte" aria-hidden="true"></div>
+          <figcaption>2007 · Les révolutions numériques · Œuvre restaurée</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Enquête close</p>
+          <h2 id="titre-victoire">L'œuvre a retrouvé sa vitrine</h2>
+          <p>Grâce à vous, <strong>« Le smartphone tactile grand public — 2007 »</strong> est revenu dans la salle « Les révolutions numériques ».
+            L'adresse de ROLLBACK a été transmise à la cyber-police de 2046.</p>
+          <p class="flag">Drapeau de mission : <code id="flag"></code></p>
+          <p id="score" class="petit"></p>
+          <div class="actions">
+            <a class="btn" href="../index.html">Revoir l'œuvre au musée</a>
+            <button class="btn ghost" type="button" id="restart">Rejouer l'enquête</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <p class="petit note-ip">Les adresses IP du journal sont réservées à la documentation (RFC 5737) : elles n'appartiennent à personne.
-      Votre progression est enregistrée uniquement dans votre navigateur.</p>
+      <p class="petit note-ip">Les adresses IP du journal sont réservées à la documentation (RFC 5737) : elles n'appartiennent à personne.
+        Votre progression est enregistrée uniquement dans votre navigateur.</p>
+    </div>
   </main>
 
   <script src="../assets/js/museum.js" data-root="../"></script>

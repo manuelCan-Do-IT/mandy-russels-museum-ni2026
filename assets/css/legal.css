@@ -1,0 +1,5 @@
+/* Pages légales : repère des informations à compléter au dernier moment. */
+.trou { display: inline; padding: 0 .3em; border: 1px dashed var(--alert); border-radius: 4px; color: var(--alert); font-weight: 600; background: color-mix(in srgb, var(--alert) 8%, transparent); }
+.prose table { margin-block: var(--s4); }
+.prose th, .prose td { vertical-align: top; }
+.prose h2 { margin-top: var(--s6); }

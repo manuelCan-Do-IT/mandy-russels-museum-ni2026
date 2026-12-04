@@ -1,0 +1,120 @@
+/*
+ * Le Vigile de 2046 — ambiance « Espace » de DESIGN.md (bleu nuit, crème, ambre).
+ * S'appuie sur assets/css/museum.css (boutons, variables, en-tête et pied de page).
+ */
+body[data-page="vigile"] {
+  color-scheme: dark;
+  --bg: #06121e;
+  --panel: #0b1a25;
+  --text: #fcf4e3;
+  --muted: #b9c5c8;
+  --line: #879597;
+  --accent: #ffdc92;
+  --on-accent: #0b1a25;
+  --alert: #f86e3c;
+  --focus: #ffdc92;
+  --radius: 12px;
+  --humain: #8fd6a4;
+  --verre: rgb(9 30 46 / 78%);
+  --trait: rgb(135 149 151 / 50%);
+  --lueur: 0 0 28px rgb(255 220 146 / 18%);
+  color: var(--text);
+  background:
+    radial-gradient(1.5px 1.5px at 9% 16%, #fcf4e3cc 50%, transparent 51%),
+    radial-gradient(1px 1px at 27% 74%, #fcf4e399 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 28%, #fcf4e380 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 86%, #fcf4e3aa 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 18%, #fcf4e399 50%, transparent 51%),
+    radial-gradient(ellipse at 78% 48%, #133b53 0%, #091e2e 42%, #040c16 91%) fixed;
+  background-color: #06121e;
+}
+body[data-page="vigile"] .site-header { background: rgb(4 12 22 / 70%); border-bottom-color: var(--trait); }
+body[data-page="vigile"] .site-footer { border-top-color: var(--trait); }
+body[data-page="vigile"] .btn { border-radius: var(--radius); }
+
+.poste { width: 100%; max-width: 100rem; margin-inline: auto; padding: var(--s5) var(--gutter); display: grid; gap: var(--s5); }
+
+/* ---------- Le Vigile ---------- */
+.radar-zone { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s3); padding: var(--s5); background: var(--verre); border: 1px solid var(--trait); border-radius: var(--radius); }
+.radar-zone h1 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); text-transform: uppercase; }
+.radar-zone h1 span { color: var(--accent); text-shadow: var(--lueur); }
+.radar { position: relative; width: min(15rem, 60vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--trait);
+  background:
+    radial-gradient(circle, transparent 0 32%, rgb(135 149 151 / 30%) 32.5% 33%, transparent 33.5% 65%, rgb(135 149 151 / 30%) 65.5% 66%, transparent 66.5%),
+    radial-gradient(circle, #0b1a25, #040c16);
+  box-shadow: inset 0 0 40px rgb(19 59 83 / 70%), var(--lueur); overflow: hidden; }
+.radar-balayage { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgb(255 220 146 / 38%), transparent 22%); }
+.radar-oeil { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; margin: -11% 0 0 -11%; border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #fff4db, var(--accent) 35%, #b27a2a 80%); box-shadow: 0 0 24px rgb(255 220 146 / 60%); }
+.radar-etat { margin: 0; font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+body[data-verdict="ia"] .radar-etat { color: var(--alert); }
+body[data-verdict="humain"] .radar-etat { color: var(--humain); }
+body[data-verdict="ia"] .radar-oeil { background: radial-gradient(circle at 40% 38%, #ffd8c8, var(--alert) 40%, #8a2c10 85%); box-shadow: 0 0 30px rgb(248 110 60 / 70%); }
+body[data-verdict="humain"] .radar-oeil { background: radial-gradient(circle at 40% 38%, #e6fff0, var(--humain) 40%, #2c7a4c 85%); box-shadow: 0 0 30px rgb(143 214 164 / 60%); }
+
+.tours { display: flex; gap: var(--s2); list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.tours li { width: 1.9rem; height: .5rem; border-radius: 99px; background: rgb(135 149 151 / 35%); overflow: hidden; color: transparent; font-size: 0; }
+.tours li.fait { background: var(--accent); }
+.tours li.en-cours { background: rgb(255 220 146 / 45%); box-shadow: 0 0 10px rgb(255 220 146 / 50%); }
+.consigne { margin: 0; color: var(--muted); }
+
+/* ---------- Interrogatoire ---------- */
+.interro { position: relative; display: flex; flex-direction: column; min-height: 30rem; background: rgb(4 12 22 / 72%); border: 1px solid var(--trait); border-radius: var(--radius); box-shadow: inset 0 0 80px rgb(19 59 83 / 45%); }
+.interro-barre { display: flex; justify-content: space-between; gap: var(--s4); margin: 0; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--trait); font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.interro-tour { color: var(--accent); }
+
+.journal-vigile { flex: 1 1 auto; min-height: 12rem; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.bulle-vigile { max-width: min(38rem, 85%); margin: 0; padding: var(--s3) var(--s4); border-radius: 18px; line-height: 1.45; font-size: 1.02rem; }
+.bulle-vigile.vigile { align-self: flex-start; background: #fcf4e3; color: #0b1a25; border-bottom-left-radius: 4px; }
+.bulle-vigile.visiteur { align-self: flex-end; background: #16293a; color: var(--text); border: 1px solid var(--trait); border-bottom-right-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bulle-vigile.tape { letter-spacing: .3em; opacity: .75; }
+
+.saisie-vigile { display: grid; gap: var(--s2); padding: var(--s4); border-top: 1px solid var(--trait); }
+.saisie-vigile textarea { width: 100%; resize: none; padding: var(--s3) var(--s4); font: inherit; color: var(--text); background: #040c16; border: 1px solid var(--line); border-radius: var(--radius); }
+.saisie-vigile textarea:disabled { opacity: .55; }
+.saisie-vigile textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.saisie-actions { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: space-between; }
+
+.verdict { margin: var(--s4); padding: var(--s5); border-radius: var(--radius); background: rgb(11 26 37 / 92%); border: 1px solid var(--accent); box-shadow: var(--lueur); }
+.verdict:focus { outline: none; }
+.verdict h2 { font-size: clamp(2.4rem, 4vw, 3.6rem); text-transform: uppercase; color: var(--accent); margin-bottom: var(--s3); }
+body[data-verdict="ia"] .verdict { border-color: var(--alert); }
+body[data-verdict="ia"] .verdict h2 { color: var(--alert); }
+body[data-verdict="humain"] .verdict { border-color: var(--humain); }
+body[data-verdict="humain"] .verdict h2 { color: var(--humain); }
+.verdict-phrase { font-size: 1.1rem; max-width: var(--measure); }
+.verdict h3 { font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: var(--s4) 0 var(--s2); }
+.verdict-indices { margin: 0 0 var(--s4); padding-left: 1.2rem; max-width: var(--measure); }
+.verdict-indices li { margin-bottom: var(--s2); }
+.verdict-limite { color: var(--muted); max-width: var(--measure); }
+.note-vigile { margin: 0; padding: var(--s2) var(--s4) var(--s3); color: var(--muted); }
+
+/* ---------- Grand écran : tout dans la fenêtre, sans défilement de page ---------- */
+@media (min-width: 62rem) and (min-height: 34rem) {
+  body[data-page="vigile"] { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+  body[data-page="vigile"] .site-header { flex: none; }
+  body[data-page="vigile"] .site-header .wrap { max-width: 100rem; padding-block: var(--s3); }
+  .poste { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr); padding-block: var(--s4); }
+  .radar-zone { justify-content: center; min-height: 0; overflow: auto; }
+  .interro { min-height: 0; }
+  .verdict { overflow: auto; flex: 1 1 auto; min-height: 0; }
+  body[data-page="vigile"] .site-footer { flex: none; margin: 0; padding-block: var(--s2); font-size: .78rem; }
+  body[data-page="vigile"] .site-footer .wrap { max-width: 100rem; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s5); }
+  body[data-page="vigile"] .site-footer p, body[data-page="vigile"] .site-footer ul { margin: 0; }
+}
+/* Le verdict prend la place du journal une fois l'interrogatoire fini. */
+.verdict:not([hidden]) ~ .note-vigile { margin-top: auto; }
+body[data-verdict] .journal-vigile { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .radar-balayage { animation: balayer 3.2s linear infinite; }
+  @keyframes balayer { to { transform: rotate(1turn); } }
+  .radar-oeil { animation: veiller 2.6s ease-in-out infinite; }
+  @keyframes veiller { 50% { transform: scale(1.12); } }
+  .bulle-vigile { animation: apparaitre var(--reveal) var(--ease); }
+  @keyframes apparaitre { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .verdict { animation: apparaitre 600ms var(--ease); }
+}
+
+/* Charte (DESIGN.md, section 6) : boutons de 44 px de haut minimum */
+body[data-page="vigile"] .btn { min-height: 44px; }
