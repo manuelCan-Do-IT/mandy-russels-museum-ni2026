@@ -1,0 +1,229 @@
+/* =========================================
+   MUSEUM 2046 - GLOBAL DESIGN
+========================================= */
+
+:root {
+    --museum-bg: #080d1b;
+    --museum-panel: #111a2e;
+    --museum-blue: #718cff;
+    --museum-cyan: #5de1e6;
+    --museum-purple: #a58bff;
+    --museum-white: #f5f7ff;
+    --museum-muted: #9ba8c0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--museum-bg);
+    color: var(--museum-white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.museum-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background: rgba(8, 13, 27, 0.94);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.museum-header .navbar {
+    min-height: 82px;
+}
+
+/* LOGO */
+
+.museum-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    text-decoration: none;
+}
+
+.museum-logo:hover {
+    color: white;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--museum-blue),
+        var(--museum-purple)
+    );
+
+    border-radius: 12px;
+
+    color: white;
+    font-size: 23px;
+
+    box-shadow: 0 0 20px rgba(113, 140, 255, 0.3);
+}
+
+.logo-text span {
+    display: block;
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-text strong {
+    color: var(--museum-cyan);
+}
+
+.logo-text small {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    color: var(--museum-muted);
+}
+
+/* NAVIGATION LINKS */
+
+.museum-link {
+    position: relative;
+
+    color: #aab5cb !important;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 12px 14px !important;
+
+    transition: 0.3s;
+}
+
+.museum-link:hover {
+    color: white !important;
+}
+
+.museum-link.active {
+    color: var(--museum-cyan) !important;
+}
+
+.museum-link.active::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 3px;
+    left: 14px;
+    right: 14px;
+
+    height: 2px;
+
+    background: var(--museum-cyan);
+
+    border-radius: 5px;
+}
+
+/* EXPLORE BUTTON */
+
+.museum-explore-btn {
+    padding: 12px 18px;
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        110deg,
+        var(--museum-blue),
+        var(--museum-purple)
+    );
+
+    transition: 0.3s;
+}
+
+.museum-explore-btn:hover {
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px rgba(113, 140, 255, 0.3);
+}
+
+/* MOBILE BUTTON */
+
+.museum-toggler {
+    color: white !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+
+    font-size: 24px;
+
+    box-shadow: none !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .museum-header .navbar {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .museum-header .navbar-collapse {
+        padding: 20px 0 10px;
+    }
+
+    .museum-link {
+        padding: 12px 0 !important;
+    }
+
+    .museum-link.active::after {
+        display: none;
+    }
+
+    .museum-explore-btn {
+        display: inline-block;
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo-text span {
+        font-size: 16px;
+    }
+
+    .logo-text small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+}

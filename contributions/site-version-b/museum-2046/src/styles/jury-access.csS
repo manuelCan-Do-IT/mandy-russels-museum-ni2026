@@ -1,0 +1,274 @@
+/* =========================================
+   MUSEUM 2046 — ESPACE JURY
+========================================= */
+
+.jury-access-page,
+.jury-access-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(35, 91, 180, 0.18), transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(126, 67, 190, 0.12), transparent 45%),
+        #070b16;
+    color: #f5f7ff;
+}
+
+/* Carte de connexion */
+
+.jury-login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 48px 42px;
+    border: 1px solid rgba(133, 170, 255, 0.18);
+    border-radius: 24px;
+    background: rgba(15, 23, 43, 0.88);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(54, 117, 255, 0.08);
+    backdrop-filter: blur(18px);
+    text-align: center;
+}
+
+.jury-login-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    color: #73cfff;
+    font-size: 2rem;
+    background: linear-gradient(
+        135deg,
+        rgba(38, 135, 255, 0.2),
+        rgba(135, 78, 255, 0.2)
+    );
+    border: 1px solid rgba(115, 207, 255, 0.25);
+    box-shadow: 0 0 35px rgba(52, 151, 255, 0.12);
+}
+
+.jury-login-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #70cfff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.jury-login-card h1 {
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.jury-login-card > p {
+    margin-bottom: 32px;
+    color: #9daac5;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Formulaire */
+
+.jury-login-card form {
+    text-align: left;
+}
+
+.jury-login-card label {
+    display: block;
+    margin-bottom: 10px;
+    color: #dce5fa;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.jury-login-card input {
+    width: 100%;
+    height: 54px;
+    padding: 0 17px;
+    border: 1px solid rgba(139, 165, 218, 0.25);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(5, 12, 27, 0.75);
+    color: #ffffff;
+    font-size: 0.95rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.jury-login-card input::placeholder {
+    color: #65728c;
+}
+
+.jury-login-card input:focus {
+    border-color: #48baff;
+    box-shadow: 0 0 0 4px rgba(72, 186, 255, 0.12);
+}
+
+.jury-login-card form > button {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 22px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #237dff, #7655e8);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+
+.jury-login-card form > button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(65, 117, 255, 0.3);
+}
+
+.jury-login-card form > button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Erreurs */
+
+.jury-login-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 95, 116, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 75, 100, 0.09);
+    color: #ff9aa9;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Pied de carte */
+
+.jury-login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(139, 165, 218, 0.12);
+    color: #7f8ba5;
+    font-size: 0.78rem;
+}
+
+.jury-login-footer i {
+    color: #65c9ff;
+}
+
+/* Barre de l'espace sécurisé */
+
+.jury-access-toolbar {
+    min-height: 66px;
+    padding: 12px max(5%, calc((100% - 1200px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #0c1426;
+    border-bottom: 1px solid rgba(133, 170, 255, 0.15);
+    color: #dce5fa;
+}
+
+.jury-access-toolbar > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.jury-access-toolbar > span i {
+    color: #65c9ff;
+}
+
+.jury-access-toolbar button {
+    padding: 9px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9px;
+    background: transparent;
+    color: #dce5fa;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.jury-access-toolbar button:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(115, 207, 255, 0.4);
+}
+
+/* Chargement */
+
+.jury-access-loading {
+    flex-direction: column;
+    gap: 18px;
+}
+
+.jury-access-loading p {
+    color: #aab8d2;
+    font-size: 0.95rem;
+}
+
+/* Accessibilité */
+
+.jury-access-page button:focus-visible,
+.jury-access-toolbar button:focus-visible {
+    outline: 3px solid #70cfff;
+    outline-offset: 4px;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .jury-login-card {
+        padding: 38px 24px;
+        border-radius: 18px;
+    }
+
+    .jury-access-toolbar {
+        padding: 12px 18px;
+    }
+
+    .jury-access-toolbar > span {
+        font-size: 0.78rem;
+    }
+
+    .jury-access-toolbar button {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+    }
+}
+
+/* Réduction des animations */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

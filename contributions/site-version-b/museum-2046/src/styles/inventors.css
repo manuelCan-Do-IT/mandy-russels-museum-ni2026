@@ -1,0 +1,615 @@
+
+.inventors-page {
+  background: #070b18;
+  color: #f5f7ff;
+  overflow: hidden;
+}
+
+/* HERO */
+
+.inventors-hero {
+  min-height: 510px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(80, 60, 220, 0.2), transparent 40%),
+    radial-gradient(ellipse at 15% 90%, rgba(0, 200, 255, 0.12), transparent 35%),
+    #080d1d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.inventors-hero-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(117, 102, 255, 0.15);
+  border-radius: 50%;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 80px rgba(90, 75, 255, 0.12),
+    inset 0 0 80px rgba(90, 75, 255, 0.08);
+}
+
+.inventors-hero-glow::before,
+.inventors-hero-glow::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(0, 210, 255, 0.15);
+  border-radius: 50%;
+  inset: 45px;
+}
+
+.inventors-hero-glow::after {
+  inset: 95px;
+  border-color: rgba(160, 120, 255, 0.2);
+}
+
+.inventors-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.inventors-eyebrow,
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #69dfff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.inventors-eyebrow {
+  padding: 10px 16px;
+  border: 1px solid rgba(105, 223, 255, 0.25);
+  border-radius: 30px;
+  background: rgba(105, 223, 255, 0.06);
+}
+
+.inventors-hero h1 {
+  max-width: 800px;
+  margin: 28px 0 20px;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.inventors-hero h1 span,
+.inventors-intro h2 span,
+.inventors-cta h2 span {
+  background: linear-gradient(90deg, #67e8f9, #8b7bff, #d18cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.inventors-hero-content > p {
+  max-width: 650px;
+  color: #aab4ce;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.inventors-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-top: 48px;
+}
+
+.inventors-hero-stats div:not(.inventors-stat-line) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inventors-hero-stats strong {
+  font-size: 1.7rem;
+  color: #fff;
+}
+
+.inventors-hero-stats span {
+  font-size: 0.75rem;
+  color: #8d9ab8;
+}
+
+.inventors-stat-line {
+  height: 38px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* INTRODUCTION */
+
+.inventors-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 60px;
+  padding-top: 100px;
+  padding-bottom: 70px;
+}
+
+.inventors-intro h2,
+.inventors-gallery-heading h2 {
+  margin-top: 15px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.inventors-intro > p {
+  max-width: 440px;
+  color: #9daac5;
+  line-height: 1.8;
+  margin-bottom: 5px;
+}
+
+/* GALERIE */
+
+.inventors-gallery {
+  padding-top: 20px;
+  padding-bottom: 80px;
+}
+
+.inventors-gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 38px;
+}
+
+.inventors-count {
+  color: #8c9ab7;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  padding: 10px 15px;
+  border-radius: 30px;
+}
+
+.inventors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* CARTES */
+
+.inventor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #121b33, #0b1122);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: inventorAppear 0.7s ease both;
+  animation-delay: calc(var(--card-index) * 0.08s);
+}
+
+.inventor-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(100, 220, 255, 0.45);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+}
+
+.inventor-card.future {
+  background: linear-gradient(145deg, #1a1533, #0d1025);
+  border-color: rgba(172, 125, 255, 0.17);
+}
+
+.inventor-card.future:hover {
+  border-color: rgba(177, 130, 255, 0.55);
+}
+
+/* EN-TÊTE DES CARTES */
+
+.inventor-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 20px 0;
+}
+
+.inventor-category {
+  color: #70dcff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.inventor-card.future .inventor-category {
+  color: #c09aff;
+}
+
+.inventor-year {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* PORTRAITS */
+
+.inventor-portrait {
+  height: 205px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgba(47, 150, 210, 0.19), transparent 65%);
+}
+
+.inventor-card.future .inventor-portrait {
+  background:
+    radial-gradient(circle, rgba(155, 95, 255, 0.22), transparent 65%);
+}
+
+.inventor-portrait-orbit {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(105, 223, 255, 0.18);
+  border-radius: 50%;
+  transform: rotateX(65deg) rotate(-25deg);
+}
+
+.inventor-portrait-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px dashed rgba(105, 223, 255, 0.23);
+  border-radius: 50%;
+}
+
+.inventor-avatar {
+  position: relative;
+  z-index: 2;
+  width: 115px;
+  height: 115px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(105, 223, 255, 0.6);
+  background: linear-gradient(145deg, #1b4c70, #29205f);
+  box-shadow:
+    0 0 30px rgba(58, 187, 255, 0.2),
+    inset 0 0 25px rgba(255, 255, 255, 0.08);
+}
+
+.inventor-avatar span {
+  color: white;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.inventor-card.future .inventor-avatar {
+  border-color: rgba(190, 145, 255, 0.7);
+  background: linear-gradient(145deg, #633c96, #27215e);
+  box-shadow: 0 0 30px rgba(166, 100, 255, 0.2);
+}
+
+.inventor-icon {
+  position: absolute;
+  z-index: 3;
+  right: calc(50% - 75px);
+  bottom: 35px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #101d35;
+  border: 1px solid rgba(105, 223, 255, 0.5);
+  color: #73e5ff;
+}
+
+.inventor-card.future .inventor-icon {
+  color: #d0aaff;
+  border-color: rgba(190, 145, 255, 0.5);
+}
+
+/* CONTENU */
+
+.inventor-card-content {
+  padding: 5px 22px 22px;
+  flex: 1;
+}
+
+.inventor-role {
+  display: block;
+  color: #7d8eaf;
+  font-size: 0.78rem;
+  margin-bottom: 7px;
+}
+
+.inventor-card-content h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.inventor-card-content h4 {
+  color: #8ce5ff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.inventor-card.future .inventor-card-content h4 {
+  color: #c5a3ff;
+}
+
+.inventor-card-content > p {
+  min-height: 100px;
+  color: #9caac4;
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.inventor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.inventor-tags span {
+  color: #b7c8e5;
+  background: rgba(105, 223, 255, 0.07);
+  border: 1px solid rgba(105, 223, 255, 0.12);
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 0.7rem;
+}
+
+.inventor-card.future .inventor-tags span {
+  background: rgba(180, 130, 255, 0.08);
+  border-color: rgba(180, 130, 255, 0.16);
+  color: #d2baff;
+}
+
+.inventor-achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d5deef;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.inventor-achievement i {
+  color: #f6c76b;
+  font-size: 1rem;
+}
+
+/* PIED DES CARTES */
+
+.inventor-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #6f85a9;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.inventor-card-footer i {
+  color: #74dfff;
+  font-size: 1rem;
+}
+
+/* NOTE HISTORIQUE */
+
+.inventors-note {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 28px;
+  margin-top: 10px;
+  margin-bottom: 100px;
+  border: 1px solid rgba(105, 223, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(105, 223, 255, 0.045);
+}
+
+.inventors-note-icon {
+  flex-shrink: 0;
+  color: #73dfff;
+  font-size: 1.5rem;
+}
+
+.inventors-note h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.inventors-note p {
+  color: #9eacc6;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* CTA */
+
+.inventors-cta {
+  position: relative;
+  text-align: center;
+  padding: 75px 25px;
+  margin-bottom: 80px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(99, 83, 255, 0.2), transparent 60%),
+    linear-gradient(135deg, #111b35, #15122d);
+  border: 1px solid rgba(160, 135, 255, 0.2);
+}
+
+.inventors-cta h2 {
+  margin: 20px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+}
+
+.inventors-cta p {
+  color: #a4b0c9;
+  margin-bottom: 28px;
+}
+
+.inventors-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  color: #07101f;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #70e5ff, #a5a0ff);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.inventors-cta-button:hover {
+  color: #07101f;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(105, 223, 255, 0.2);
+}
+
+/* ANIMATION */
+
+@keyframes inventorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+  .inventors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventors-hero-glow {
+    right: -15%;
+    opacity: 0.5;
+  }
+
+  .inventors-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .inventors-hero {
+    min-height: auto;
+  }
+
+  .inventors-hero-content {
+    padding-top: 70px;
+    padding-bottom: 65px;
+  }
+
+  .inventors-hero h1 {
+    font-size: 2.65rem;
+    letter-spacing: -1px;
+  }
+
+  .inventors-hero-content > p {
+    font-size: 0.95rem;
+  }
+
+  .inventors-hero-glow {
+    width: 250px;
+    height: 250px;
+    right: -35%;
+    top: 25%;
+  }
+
+  .inventors-hero-stats {
+    gap: 13px;
+    justify-content: space-between;
+  }
+
+  .inventors-hero-stats strong {
+    font-size: 1.3rem;
+  }
+
+  .inventors-hero-stats span {
+    font-size: 0.65rem;
+  }
+
+  .inventors-stat-line {
+    height: 30px;
+  }
+
+  .inventors-intro {
+    padding-top: 65px;
+    padding-bottom: 45px;
+  }
+
+  .inventors-gallery-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .inventors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventor-card-content > p {
+    min-height: auto;
+  }
+
+  .inventors-note {
+    padding: 20px;
+    margin-bottom: 65px;
+  }
+
+  .inventors-cta {
+    padding: 55px 20px;
+    margin-bottom: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inventor-card {
+    animation: none;
+    transition: none;
+  }
+}
