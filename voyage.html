@@ -6,13 +6,34 @@
   <title>Le voyage 2006 → 2046 · Musée des réussites de l'Humanité</title>
   <meta name="description" content="La visite guidée du musée : trois portes, deux ailes et un passeport à tamponner, de 2006 à 2046.">
   <link rel="stylesheet" href="assets/css/museum.css">
+  <!-- three.js est hébergé ici même, dans assets/lib/three : aucune ressource externe. -->
+  <script type="importmap">
+    { "imports": { "three": "./assets/lib/three/build/three.module.js", "three/addons/": "./assets/lib/three/examples/jsm/" } }
+  </script>
 </head>
 <body data-page="voyage">
   <!-- La visite guidée. Toute la logique est dans assets/js/voyage.js, l'apparence dans museum.css. -->
   <main id="contenu">
+    <!-- La scène du vaisseau (assets/js/vol.js). Décorative : l'état est aussi dit en texte. -->
+    <div class="scene-vol" id="scene-vol" data-theme="futur" data-etat="croisiere">
+      <canvas class="vol-2d" aria-hidden="true"></canvas>
+      <canvas class="vol-3d" aria-hidden="true"></canvas>
+      <div class="vol-eclair" aria-hidden="true"></div>
+      <p class="vol-hud" aria-hidden="true"><span>Année</span><span class="vol-annee millesime">2046</span></p>
+      <div class="vol-titre">
+        <p class="eyebrow">Visite guidée · environ 3 minutes</p>
+        <h1>Le voyage <span>2006 → 2046</span></h1>
+        <p class="vol-accroche">Nous revenons de 2046, et pas seuls. Un visiteur venu d'ailleurs veut comprendre comment l'Humanité a réussi.</p>
+        <a class="btn" href="#voyage">Embarquer</a>
+      </div>
+      <p class="vol-etat sr-only" role="status"></p>
+      <button type="button" class="btn ghost small vol-passer" hidden>Passer l'animation</button>
+    </div>
     <div id="voyage"><p class="wrap petit" style="padding-top:2rem">Chargement du voyage…</p></div>
   </main>
   <script src="assets/js/museum.js"></script>
+  <script src="assets/js/vol.js"></script>
+  <script type="module" src="assets/js/vol3d.js"></script>
   <script src="assets/js/voyage.js"></script>
 </body>
 </html>

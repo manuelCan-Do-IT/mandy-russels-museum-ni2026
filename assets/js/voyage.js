@@ -16,6 +16,8 @@
 
   var esc = M.esc;
   var ANNEE_DEPART = 2006;
+  var ANNEE_RETOUR = 2046;     // l'année d'où revient le vaisseau
+  var enVol = false;           // vrai pendant l'animation du saut dans le temps
   var data = null;
   var etat = M.voyage.lire();
   var quiz = null;             // les trois questions en cours à la porte 2
@@ -68,9 +70,9 @@
   // ---------- Les étapes ----------
   function arrivee() {
     return '<section class="etape wrap" aria-labelledby="t-arrivee">' +
-      '<p class="eyebrow">Visite guidée · environ 3 minutes</p>' +
-      '<h1 id="t-arrivee" tabindex="-1">Le voyage 2006 → 2046</h1>' +
-      '<p class="promesse">Nous revenons de 2046, et pas seuls. Un visiteur venu d\'ailleurs veut comprendre comment l\'Humanité a réussi. Accompagnez-le à travers quarante ans.</p>' +
+      '<p class="eyebrow">Avant de partir</p>' +
+      '<h2 id="t-arrivee" tabindex="-1">Embarquement</h2>' +
+      '<p class="promesse">Accompagnez notre visiteur à travers quarante ans. Votre passeport sera tamponné dans chaque salle.</p>' +
       compagnon('On m\'a dit que votre espèce avait réussi des choses étonnantes. Montrez-moi.') +
       (etat.actif
         ? '<p><span class="mention">Passeport en main</span></p>'
@@ -237,6 +239,15 @@
   }
   function dire(id, texte) { var m = document.getElementById(id); if (m) m.textContent = texte; }
 
+  /** Joue le saut dans le temps dans la scène du vaisseau, puis appelle fin(). Sans scène : fin() tout de suite. */
+  function decoller(fin) {
+    var scene = document.getElementById('scene-vol');
+    if (!window.Vol || !scene) { fin(); return; }
+    enVol = true;
+    scene.scrollIntoView({ block: 'start' });
+    window.Vol.partir(ANNEE_RETOUR, ANNEE_DEPART, function () { enVol = false; fin(); });
+  }
+
   // ---------- Actions ----------
   racine.addEventListener('input', function (ev) {
     if (ev.target.id === 'cadran') document.getElementById('cadran-valeur').textContent = ev.target.value;
@@ -244,7 +255,7 @@
 
   racine.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
-    if (!b) return;
+    if (!b || enVol) return;
     var pas = b.getAttribute('data-pas');
     if (pas) {
       var c = document.getElementById('cadran');
@@ -260,6 +271,7 @@
     } else if (action === 'passer') {
       var p = b.getAttribute('data-porte');
       etat.portes[p] = 'passee'; sauver();
+      if (p === 'p1' && window.Vol) window.Vol.poser(ANNEE_DEPART);
       if (p === 'p2') basculeAJouer = true;
       rendre({ p1: 't-passe', p2: 't-futur', p3: 't-depart' }[p]);
     } else if (action === 'requiz') {
@@ -284,6 +296,7 @@
       if (!effacementDemande) { effacementDemande = true; rendre(); b = racine.querySelector('[data-action="effacer"]'); if (b) b.focus(); return; }
       effacementDemande = false; quiz = null;
       M.voyage.effacer(); etat = M.voyage.lire();
+      if (window.Vol) window.Vol.attente(ANNEE_RETOUR);
       rendre('t-arrivee');
     }
   });
@@ -292,10 +305,15 @@
     var f = ev.target.getAttribute('data-form');
     if (!f) return;
     ev.preventDefault();
+    if (enVol) return;
 
     if (f === 'p1') {
       var v = +document.getElementById('cadran').value;
-      if (v === ANNEE_DEPART) { etat.portes.p1 = 'ouverte'; sauver(); rendre('t-passe'); }
+      if (v === ANNEE_DEPART) {
+        etat.portes.p1 = 'ouverte'; sauver();
+        dire('msg-p1', 'Cap sur ' + ANNEE_DEPART + '. La machine décolle.');
+        decoller(function () { rendre('t-passe'); });
+      }
       else dire('msg-p1', v > ANNEE_DEPART
         ? 'Trop tard : en ' + v + ', l\'histoire a déjà commencé. Remontez encore.'
         : 'Trop tôt : en ' + v + ', le musée n\'a encore rien à exposer. Avancez un peu.');
@@ -322,6 +340,7 @@
   // ---------- Démarrage ----------
   M.charger().then(function (d) {
     data = d;
+    if (etat.portes.p1 && window.Vol) window.Vol.poser(ANNEE_DEPART);
     rendre();
     // Retour d'une salle par le bouton « précédent » : on relit les tampons.
     window.addEventListener('pageshow', function (ev) {

@@ -398,3 +398,35 @@ body[data-theme="futur"], .zone-futur {
   .compagnon { align-items: flex-start; }
   .mascotte { width: 2.75rem; }
 }
+
+/* ---------- La scène du vaisseau (assets/js/vol.js) ---------- */
+.scene-vol { position: relative; height: clamp(15rem, 54vh, 32rem); overflow: hidden; background: #070d22; color: var(--text); border-bottom: .4rem solid var(--accent); }
+.scene-vol canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vol-hud { position: absolute; left: var(--gutter); top: var(--s4); margin: 0; display: flex; flex-direction: column; gap: var(--s1); font-family: var(--mono); font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+.vol-annee { font-size: clamp(2.6rem, 9vw, 5.5rem); letter-spacing: 0; color: var(--text); text-shadow: 0 0 1.5rem rgb(143 194 255 / 65%); }
+.scene-vol[data-etat="saut"] .vol-annee { color: var(--accent); }
+.vol-passer { position: absolute; right: var(--gutter); bottom: var(--s4); background: rgb(7 13 34 / 70%); }
+
+/* Un élément masqué reste masqué, même s'il porte une classe de bouton. */
+[hidden] { display: none !important; }
+
+/* La scène prend tout l'écran : pensée d'abord pour un écran large, puis adaptée au téléphone. */
+.scene-vol { height: calc(100svh - 4rem); min-height: 26rem; max-height: 68rem; }
+.scene-vol canvas.vol-3d { display: none; }
+.scene-vol[data-rendu="3d"] canvas.vol-3d { display: block; }
+.scene-vol[data-rendu="3d"] canvas.vol-2d { display: none; }
+.vol-eclair { position: absolute; inset: 0; background: #eaf3ff; opacity: 0; pointer-events: none; }
+.vol-hud { left: auto; right: var(--gutter); top: var(--s5); align-items: flex-end; }
+.vol-annee { font-size: clamp(3rem, 11vw, 9rem); line-height: .9; }
+.vol-titre { position: absolute; left: var(--gutter); bottom: clamp(1.5rem, 8vh, 5rem); max-width: min(38rem, calc(100% - 2 * var(--gutter))); text-shadow: 0 2px 1.2rem rgb(5 10 28 / 90%); }
+.vol-titre h1 { font-size: clamp(2.6rem, 6.5vw, 6.5rem); }
+.vol-titre h1 span { display: block; color: var(--accent); }
+.vol-accroche { font-size: clamp(1rem, 1.5vw, 1.3rem); margin: var(--s4) 0 var(--s5); max-width: 34rem; }
+.vol-titre .btn { text-shadow: none; }
+.scene-vol[data-etat="saut"] .vol-titre { opacity: 0; transition: opacity 500ms var(--ease); }
+.vol-passer { bottom: auto; top: calc(var(--s5) + clamp(4rem, 12vw, 10rem)); }
+@media (max-width: 40rem) {
+  .scene-vol { height: calc(100svh - 7rem); }
+  .vol-hud { top: var(--s3); }
+  .vol-accroche { display: none; }
+}

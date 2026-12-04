@@ -1,0 +1,3 @@
+{
+  "_info": "Modeles 3D a charger dans la scene du vaisseau. Exemple : \"vaisseau\": { \"fichier\": \"vaisseau.glb\", \"taille\": 2.8, \"rotationY\": 180 }. Sans entree, la scene utilise ses formes provisoires."
+}
