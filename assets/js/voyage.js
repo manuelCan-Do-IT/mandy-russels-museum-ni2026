@@ -267,7 +267,10 @@
     if (action !== 'effacer') effacementDemande = false;
 
     if (action === 'passeport') {
-      etat.actif = true; sauver(); rendre('t-p1');
+      etat.actif = true;
+      // Le visiteur a déjà fait le voyage vers 2006 sur la page de départ : la porte 1 est franchie.
+      if (arriveeFaite() && !etat.portes.p1) { etat.portes.p1 = 'ouverte'; sauver(); rendre('t-passe'); }
+      else { sauver(); rendre('t-p1'); }
     } else if (action === 'passer') {
       var p = b.getAttribute('data-porte');
       etat.portes[p] = 'passee'; sauver();
@@ -337,10 +340,14 @@
     }
   });
 
+  // Vrai si le visiteur a piloté le vaisseau jusqu'en 2006 sur la page de départ (voir arrivee-debut.js).
+  function arriveeFaite() { try { return sessionStorage.getItem('intro-vue') === 'vol'; } catch (e) { return false; } }
+
   // ---------- Démarrage ----------
   M.charger().then(function (d) {
     data = d;
-    if (etat.portes.p1 && window.Vol) window.Vol.poser(ANNEE_DEPART);
+    if (etat.actif && !etat.portes.p1 && arriveeFaite()) { etat.portes.p1 = 'ouverte'; sauver(); }
+    if ((etat.portes.p1 || arriveeFaite()) && window.Vol) window.Vol.poser(ANNEE_DEPART);
     rendre();
     // Retour d'une salle par le bouton « précédent » : on relit les tampons.
     window.addEventListener('pageshow', function (ev) {

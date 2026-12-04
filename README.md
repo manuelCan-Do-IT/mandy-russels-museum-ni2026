@@ -19,9 +19,10 @@ confidentialite.html     Politique de confidentialité (brouillon à compléter)
 assets/css/museum.css    ⭐ La charte commune : couleurs, polices, composants
 assets/js/museum.js      ⭐ Le script commun : menu, pied de page, partage, salles, œuvres, guide, passeport
 assets/js/voyage.js      La logique du voyage guidé (l'apparence est dans museum.css)
-assets/js/vol3d.js       La scène 3D du vaisseau (three.js) ; assets/js/vol.js est la version 2D de secours
+assets/js/arrivee.js     La scène de départ en 3D plein écran (accueil) : affiche, pilotage, saut vers 2006 ; arrivee-debut.js gère ses boutons
+assets/js/vol3d.js       La scène 3D du vaisseau de voyage.html (three.js) ; assets/js/vol.js est la version 2D de secours
 assets/lib/three/        La librairie 3D three.js (licence MIT), hébergée chez nous
-assets/modeles/          Modèles 3D .glb : chaque fichier doit avoir sa ligne dans CREDITS.md
+assets/modeles/          Modèles 3D .glb et image de la Terre : chaque fichier doit avoir sa ligne dans CREDITS.md
 assets/fonts/            Police Barlow Condensed (licence libre OFL), hébergée chez nous
 data/oeuvres.json        ⭐ LA source unique des salles et des œuvres
 escape/                  Défi « Cyber Escape Challenge » : la salle secrète
@@ -102,4 +103,4 @@ Ouvrir `data/oeuvres.json`, copier un bloc d'œuvre, changer l'`id` (unique, ex.
 
 ## Licence
 
-Code sous licence **MIT** (voir `LICENSE`). Textes et contenus sous **CC BY-SA 4.0**. Police Barlow Condensed sous **SIL OFL 1.1** (voir `assets/fonts/OFL.txt`). Librairie three.js sous licence **MIT** (voir `assets/lib/three/LICENSE`).
+Code sous licence **MIT** (voir `LICENSE`). Textes et contenus sous **CC BY-SA 4.0**. Police Barlow Condensed sous **SIL OFL 1.1** (voir `assets/fonts/OFL.txt`). Librairie three.js sous licence **MIT** (voir `assets/lib/three/LICENSE`). Modèles 3D de Quaternius (**CC0**) et image de la Terre de Solar System Scope (**CC BY 4.0**) : voir `assets/modeles/CREDITS.md`.

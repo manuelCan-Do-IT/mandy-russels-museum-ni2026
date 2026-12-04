@@ -1,3 +1,4 @@
 {
-  "_info": "Modeles 3D a charger dans la scene du vaisseau. Exemple : \"vaisseau\": { \"fichier\": \"vaisseau.glb\", \"taille\": 2.8, \"rotationY\": 180 }. Sans entree, la scene utilise ses formes provisoires."
+  "_info": "Modeles 3D de la scene du voyage (voyage.html). taille = longueur voulue, rotationY en degres. La scene de depart (index.html) charge ses fichiers directement dans assets/js/arrivee.js.",
+  "vaisseau": { "fichier": "vaisseau.glb", "taille": 4, "rotationY": 180 }
 }

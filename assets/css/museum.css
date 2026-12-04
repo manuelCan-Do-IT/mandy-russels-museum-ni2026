@@ -430,3 +430,78 @@ body[data-theme="futur"], .zone-futur {
   .vol-hud { top: var(--s3); }
   .vol-accroche { display: none; }
 }
+
+/* ---------- L'arrivée : scène de départ plein écran, sans défilement (index.html) ---------- */
+.arrivee { display: none; }
+html.intro, html.intro body { overflow: hidden; height: 100%; }
+html.intro body > :not(.arrivee) { visibility: hidden; }
+html.intro .arrivee {
+  display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; outline: none;
+  color: var(--text); touch-action: none; -webkit-user-select: none; user-select: none;
+  background:
+    radial-gradient(55% 60% at 78% 62%, rgb(46 92 205 / 34%), transparent 70%),
+    radial-gradient(42% 46% at 12% 16%, rgb(122 70 180 / 22%), transparent 72%),
+    radial-gradient(30% 30% at 55% 8%, rgb(40 150 190 / 14%), transparent 70%),
+    #040817;
+}
+.arrivee canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1200ms var(--ease); }
+.arrivee[data-rendu="3d"] canvas { opacity: 1; }
+.arrivee-eclair, .arrivee-choc { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.arrivee-eclair { background: radial-gradient(circle at 50% 50%, #ffffff, #dcecff 55%, #a9cdff); }
+.arrivee-choc { box-shadow: inset 0 0 9rem 1rem rgb(255 96 64 / 70%); }
+
+/* Les trois panneaux de texte : un seul visible à la fois, selon data-etat. */
+.arrivee-panneau { position: absolute; opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease), transform 700ms var(--ease), visibility 0s 500ms; }
+.arrivee[data-etat="affiche"] .arrivee-affiche,
+.arrivee[data-etat="pilotage"] .arrivee-vol,
+.arrivee[data-etat="saut"] .arrivee-vol,
+.arrivee[data-etat="arrive"] .arrivee-fin { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.arrivee-affiche, .arrivee-fin { left: 8%; top: 50%; width: min(36rem, 46%); transform: translateY(-50%) translateX(-1.5rem); text-shadow: 0 2px 22px rgb(4 8 23 / 90%); }
+.arrivee[data-etat="affiche"] .arrivee-affiche, .arrivee[data-etat="arrive"] .arrivee-fin { transform: translateY(-54%); }
+.arrivee-fin { transition-duration: 900ms, 1100ms, 0s; }
+.arrivee h1, .arrivee h2 { font-size: clamp(2.6rem, 5.6vw, 5.6rem); line-height: .98; letter-spacing: -.01em; text-wrap: balance; }
+.arrivee .billet { display: inline-flex; align-items: baseline; gap: .6rem; margin: 0 0 var(--s4); padding: .3rem .9rem .35rem; border: 1px solid var(--line); border-left: .3rem solid var(--accent);
+  font-family: var(--mono); font-size: .88rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: rgb(13 24 56 / 55%); }
+.arrivee .billet .millesime { font-size: 1.5rem; letter-spacing: .02em; color: var(--accent); }
+.arrivee-accroche { margin: var(--s4) 0 0; max-width: 30rem; font-size: clamp(1rem, 1.25vw, 1.2rem); color: var(--text); }
+.arrivee .btn { text-shadow: none; }
+.arrivee-affiche .btn, .arrivee-fin a.btn { font-size: 1.12rem; padding: .85rem 1.5rem; }
+
+/* Pendant le vol : l'année en haut, la consigne dessous, la jauge en bas. Rien ne gêne la vue. */
+.arrivee-vol { inset: 0; pointer-events: none; text-align: center; text-shadow: 0 2px 16px rgb(4 8 23 / 95%); }
+.arrivee-cap { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%); margin: 0; display: grid; }
+.arrivee-cap span:first-child { font-family: var(--mono); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.arrivee-annee { font-size: clamp(3.2rem, 8vw, 6.5rem); line-height: .95; }
+.arrivee[data-etat="saut"] .arrivee-annee { color: var(--accent); }
+.arrivee-consigne { position: absolute; left: 0; right: 0; bottom: 6.6rem; margin: 0; font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+.arrivee-aide { position: absolute; left: 0; right: 0; bottom: 5rem; margin: 0; font-size: .95rem; color: var(--muted); }
+.arrivee[data-etat="saut"] .arrivee-aide { opacity: 0; }
+.arrivee-charge { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); width: min(28rem, 78%); display: grid; gap: .4rem;
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.jauge { height: .7rem; border: 1px solid var(--line); background: rgb(13 24 56 / 70%); overflow: hidden; }
+.jauge-niveau { height: 100%; background: linear-gradient(90deg, var(--accent), #ffffff); transform: scaleX(0); transform-origin: left center; }
+.arrivee[data-etat="saut"] .jauge-niveau { background: #ffffff; }
+
+.arrivee-passer { position: absolute; top: 1.2rem; right: 1.4rem; background: rgb(13 24 56 / 60%); }
+.arrivee[data-etat="arrive"] .arrivee-passer, .arrivee[data-etat="saut"] .arrivee-passer { display: none; }
+
+/* Sans 3D (ou si elle ne se charge pas) : une Terre dessinée en dégradés tient la place. */
+.arrivee:not([data-rendu="3d"])::before { content: ""; position: absolute; right: -14vmax; bottom: -22vmax; width: 62vmax; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #6fb1ff, #2a63c8 38%, #123a86 62%, #07173f 78%); box-shadow: 0 0 6rem 1rem rgb(95 168 255 / 35%); opacity: .9; }
+.arrivee[data-rendu="3d"]::before { content: none; }
+
+@media (max-width: 760px), (max-aspect-ratio: 19/20) {
+  .arrivee-affiche, .arrivee-fin { left: 6%; right: 6%; width: auto; top: 4.6rem; transform: translateY(-.8rem); }
+  .arrivee[data-etat="affiche"] .arrivee-affiche, .arrivee[data-etat="arrive"] .arrivee-fin { transform: none; }
+  .arrivee h1, .arrivee h2 { font-size: clamp(2.2rem, 10.5vw, 3.6rem); }
+  .arrivee-passer { top: .8rem; right: .8rem; }
+  .arrivee-cap { top: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrivee canvas, .arrivee-panneau { transition: none; }
+}
+
+/* La scène du voyage : la version 2D de secours ne s'affiche que si la 3D n'a pas pu démarrer. */
+.scene-vol canvas.vol-2d { display: none; }
+.scene-vol[data-rendu="2d"] canvas.vol-2d { display: block; }

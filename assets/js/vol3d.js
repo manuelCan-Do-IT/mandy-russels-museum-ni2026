@@ -17,13 +17,15 @@ const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const avant = window.Vol;   // la scène 2D, déjà en place
 
 if (scene && canvas && !calme && !(avant && avant.etat && avant.etat().mode === 'saut')) demarrer();
+else if (scene) scene.setAttribute('data-rendu', '2d');
 
 function demarrer() {
   let rendu;
   try {
     rendu = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   } catch (e) {
-    return;   // pas de 3D sur cet appareil : la scène 2D continue
+    scene.setAttribute('data-rendu', '2d');
+    return;   // pas de 3D sur cet appareil : la scène 2D prend la place
   }
 
   // ---------- Réglages ----------
@@ -82,6 +84,11 @@ function demarrer() {
     new THREE.MeshBasicMaterial({ color: 0x5fa8ff, transparent: true, opacity: 0.22, side: THREE.BackSide, blending: THREE.AdditiveBlending, fog: false, depthWrite: false })
   );
   terre.add(globe, halo);
+  // La vraie photo de la Terre remplace le dessin dès qu'elle est chargée (crédit dans assets/modeles/CREDITS.md).
+  new THREE.TextureLoader().load('assets/modeles/terre.jpg', (photo) => {
+    photo.colorSpace = THREE.SRGBColorSpace;
+    globe.material.map = photo; globe.material.needsUpdate = true;
+  });
   terre.position.set(0, 4, TERRE_LOIN);
   terre.rotation.z = 0.35;
   monde.add(terre);
@@ -192,6 +199,7 @@ function demarrer() {
     if (!m || !m.fichier) return;
     new GLTFLoader().load('assets/modeles/' + m.fichier, (gltf) => {
       const modele = gltf.scene;
+      modele.traverse((o) => { if (o.isMesh && o.material) { o.material.metalness = 0.05; o.material.roughness = 0.62; } });
       const boite = new THREE.Box3().setFromObject(modele);
       const dim = boite.getSize(new THREE.Vector3()), centre = boite.getCenter(new THREE.Vector3());
       const k = (m.taille || 3) / Math.max(dim.x, dim.y, dim.z);

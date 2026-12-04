@@ -293,6 +293,10 @@
     arreter: function () { arrete = true; if (enAttente) { cancelAnimationFrame(enAttente); enAttente = 0; } }
   };
 
+  // Cette version 2D est un secours : elle reste cachée tant que la 3D (vol3d.js) peut encore démarrer.
+  function montrer2d() { if (!scene.getAttribute('data-rendu')) scene.setAttribute('data-rendu', '2d'); }
+  if (calme) montrer2d(); else setTimeout(montrer2d, 2500);
+
   taille();
   planifier();
 })();
