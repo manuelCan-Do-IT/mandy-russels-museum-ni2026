@@ -167,6 +167,7 @@ La fin de l'intro (`index.html`, attribut `data-entree`) ouvre maintenant `vesti
 - **Repères** : aile, lieu et année en haut à gauche ; « Plan » et « Journal » en haut à droite (fiches `<dialog>` avec leur propre défilement). Sur petit écran, les repères se rangent en bas et les liens passent derrière « Infos du musée ».
 - **Couleurs du décor** : mur ivoire `#eedfc0`, sol `#cbb898`, mur sombre `#12293a`, mobilier `#24475a`, laiton `#c39441`, crème `#f3e9d2`, rouille `#b24f31`, feutre `#25333b`.
 - **Interface** : encre `#0b1a25`, ivoire `#fcf4e3`, ambre `#ffdc92` pour le texte d'accent, rouille pour les puces. Boutons 44 px, rayon 12 px (choix provisoire, voir les écarts). Titres en Barlow Condensed.
+- **Jamais bloqué** : tant que le cadran n'est pas sur 2006, un bouton « Passer le cadran » reste affiché en bas. Il ouvre le musée comme si l'énigme était réussie.
 - **Mouvement réduit** : la caméra saute d'un point de vue à l'autre, sans glissement ni balancement.
 - **Pas encore fait** : sons, mémoire entre deux visites, objet « restauré » dans la vitrine après la victoire de Chronos, les autres salles en 3D.
 

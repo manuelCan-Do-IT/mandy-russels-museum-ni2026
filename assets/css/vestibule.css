@@ -127,4 +127,5 @@ a { color: inherit; }
   .v-reperes { inset: auto .8rem 7.6rem .8rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
   .v-repere { position: static; transform: none !important; }
   .v-clavier { display: none; }
+  [data-entre="non"] .v-reperes { bottom: 10.8rem; }
 }

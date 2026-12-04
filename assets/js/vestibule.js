@@ -31,6 +31,7 @@
     tous('.v-repere').forEach(function (b) { b.hidden = etat.vue !== 'salle'; });
     un('.v-annee-choisie').textContent = etat.annee;
     un('[data-action="entrer"]').textContent = 'Entrer en ' + etat.annee;
+    un('[data-action="passer"]').hidden = etat.entre;
     un('[data-action="lampe"]').textContent = etat.lampe ? 'Éteindre la lampe' : 'Allumer la lampe';
     un('[data-action="notice"]').hidden = !etat.empreinte;
     un('[data-suite]').hidden = !etat.notice;
@@ -71,6 +72,12 @@
       if (!etat.entre) { etat.entre = true; noter('Cadran réglé sur 2006 : le musée s\'ouvre sur l\'aile du passé prouvé.'); }
       aller('salle');
       dire('2006 ! La lumière revient et la porte s\'ouvre. Regardez la vitrine du fond : il y manque quelque chose.');
+      var v = un('.v-repere[data-va="vitrine"]'); if (v) v.focus({ preventScroll: true });
+    },
+    passer: function () {
+      etat.annee = 2006; etat.entre = true; noter('Cadran passé : le musée est ouvert à tous.');
+      aller('salle');
+      dire('Pas de souci, le musée est ouvert à tous. La lumière revient : regardez la vitrine du fond.');
       var v = un('.v-repere[data-va="vitrine"]'); if (v) v.focus({ preventScroll: true });
     },
     lampe: function () {
